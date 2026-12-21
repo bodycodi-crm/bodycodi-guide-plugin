@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바디코디 공지 · 매뉴얼 형식 기준 v2</title>
+<style>
+:root{--ink:#101828;--sub:#475467;--mute:#667085;--line:#e4e7ec;--bg:#f6f8fc;--blue:#004fec;--blue-s:#eaf1ff;--teal:#0e7c7b;--teal-s:#e6f6f5;--amber:#b54708;--amber-s:#fff4e5;--red:#d92d20}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,#0b3fd1,#004fec 55%,#2f7bff);color:#fff;padding:52px 0 44px}
+.hero .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+.hero h1{font-size:38px;line-height:1.25;margin:16px 0 10px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#9cc7ff}
+.hero p{margin:0;max-width:640px;color:#dce8ff;font-size:16px}
+.hero .meta{margin-top:18px;font-size:13px;color:#bcd3ff}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.toc a{flex:none;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav.toc a:hover{color:var(--blue);border-color:var(--blue)}
+section{padding:40px 0 8px}
+h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;font-size:15px}
+.lead{color:var(--sub);margin:0 0 18px}
+h3{font-size:18px;margin:22px 0 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:12px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kind{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.kind .tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--blue-s);color:var(--blue)}
+.kind.t2 .tag{background:var(--teal-s);color:var(--teal)}
+.kind.t3 .tag{background:var(--amber-s);color:var(--amber)}
+.kind b.t{display:block;font-size:19px;margin:10px 0 4px}
+.kind p{margin:0 0 10px;color:var(--sub);font-size:14.5px}
+.kind dl{margin:0;font-size:13.5px;display:grid;grid-template-columns:64px 1fr;gap:4px 8px}
+.kind dt{color:var(--mute);font-weight:600}.kind dd{margin:0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px;margin:10px 0}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f2f4f7;font-size:13px;color:var(--sub);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.bad{color:var(--red)}td.good{color:var(--teal);font-weight:600}
+.skel{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.skel li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:6px 0}
+.skel li:before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;background:var(--blue-s);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.skel li b{display:block}
+.skel li span{color:var(--sub);font-size:14px}
+.ex{background:#fbfcff;border:1px dashed #b9cdfb;border-radius:14px;padding:16px 18px;font-size:14.5px;margin:10px 0}
+.ex .lab{font-size:12px;font-weight:800;color:var(--blue);margin-bottom:6px;display:block}
+.box{border-radius:12px;padding:12px 16px;margin:8px 0;font-size:14.5px}
+.box.note{background:var(--blue-s)}.box.warn{background:#fef3f2}.box.tip{background:var(--teal-s)}
+.ui{display:inline;background:#F2F4F6;border:1px solid rgba(16,24,40,.06);border-radius:6px;padding:1px 6px;font-size:.92em;font-weight:600;white-space:nowrap}
+.cn{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#F04438;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center}
+.decide{background:#fff;border:2px solid var(--blue);border-radius:18px;padding:20px 22px;margin-top:24px}
+.decide h2{font-size:20px}
+.decide ol{margin:6px 0 0;padding-left:20px}.decide li{margin:8px 0}
+.decide small{color:var(--mute)}
+.ref td:first-child{font-weight:700;white-space:nowrap}
+.ref a{color:var(--blue);word-break:break-all;font-size:13px}
+footer{padding:36px 0 60px;color:var(--mute);font-size:13px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:760px){.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:30px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">바디코디 · 운영본부 · 개발팀 공유</span>
+  <h1>공지 · 매뉴얼,<br><em>이 세 가지 틀</em>로 씁니다</h1>
+  <p>센터 대표님 · 직원이 제목과 첫 세 줄만 읽어도 「내 일인지 · 무엇이 바뀌는지 · 무엇을 하면 되는지」 알 수 있게 쓰는 기준이에요. 채널톡 · 토스 등 10개 서비스의 실제 글을 읽고 정리했어요.</p>
+  <div class="meta">v2 · 2026-12-04 (v1 에서 상자 이름 · 그림 표시 · 단추 표시 · 폭 · 문의 단추 바꿈) · 정본은 이 문서 하나 · 고칠 땐 클로드에게 「형식 기준 ○○ 고쳐 줘」</div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#decide">정한 것</a><a href="#kinds">글 종류 3가지</a><a href="#notice">① 공지</a><a href="#guide">② 사용 안내</a><a href="#launch">③ 출시 안내</a><a href="#tone">말투</a><a href="#ui">화면 규칙</a><a href="#dev">개발팀에 부탁</a><a href="#site">따로 만든 사이트</a><a href="#ref">레퍼런스</a>
+</div></nav>
+
+<main class="wrap">
+
+<div class="decide" id="decide">
+  <h2>정한 것 <small style="font-weight:500">— 12-04 대표님</small></h2>
+  <ol>
+    <li><b>말투는 공지까지 모두 「~해요」로 통일</b>(예외 없음).</li>
+    <li><b>출시 안내(특별판)는 큰 기능만, 한 달 1~2개.</b> 만들지 말지는 개발팀이 아니라 <b>운영팀 · 안상훈 님이 그때그때 정해요.</b> 개발팀 출시 메모에는 이 칸을 두지 않아요.</li>
+    <li><b>「도움이 되었나요?」는 넣지 않아요.</b> 누른 결과를 받을 기능이 아직 없어요(12-08 대표님).</li>
+    <li><b>운영팀(플러그인)은 공지 · 사용 안내까지만</b> 맡아요. 출시 안내는 안상훈 님이 따로 만들어요.</li>
+    <li><b>모양은 「가이드 디자인 키트 v2」 하나로 맞춰요</b> — 색 · 글자 · 부품 + 틀 3장(공지 · 사용 안내(내부용 스위치) · 출시 안내). 운영팀 · 개발팀 · 안상훈 님 모두 이 키트로 HTML 한 장을 만들어요 👉 <a href="https://claude.ai/artifact/Ez1v8cem5vz2NetG6mVSNm">디자인 키트 보기</a></li>
+  </ol>
+</div>
+
+<section id="kinds">
+  <h2><span class="n">0</span>글 종류는 세 가지만</h2>
+  <p class="lead">글을 쓰기 전에 어느 종류인지 먼저 정해요. 한 글에 두 종류를 섞지 않아요.</p>
+  <div class="grid3">
+    <div class="kind"><span class="tag">① 공지</span><b class="t">무엇이 바뀌는지 알리기</b><p>새 기능 · 바뀌는 정책 · 점검 · 요금. 방법은 짧게, 자세한 건 사용 안내로 연결해요.</p>
+      <dl><dt>길이</dt><dd>휴대폰 한두 화면</dd><dt>어디</dt><dd>사이트 「바디코디 소식」 + CRM 알림</dd><dt>누가</dt><dd>운영팀(클로드 플러그인 · 개발팀 출시 메모 받아서)</dd></dl></div>
+    <div class="kind t2"><span class="tag">② 사용 안내 (기본 매뉴얼)</span><b class="t">따라 하면 끝나는 글</b><p>기능 하나 = 글 하나. 지금 새 가이드 사이트(AWS) 글이 이 틀이에요. 문제 해결 글도 이 틀을 써요.</p>
+      <dl><dt>길이</dt><dd>단계 3~7개</dd><dt>어디</dt><dd>사이트 「이용 가이드」</dd><dt>누가</dt><dd>운영팀(클로드 플러그인 초안 → 검수)</dd></dl></div>
+    <div class="kind t3"><span class="tag">③ 출시 안내 (특별판)</span><b class="t">큰 기능을 소개하기</b><p>영상 · 큰 화면 그림 · 왜 만들었는지까지. 마케팅에도 쓰는 글이라 따로 만든 사이트로 둬도 돼요.</p>
+      <dl><dt>길이</dt><dd>8~10쪽(동반 예약 PDF 수준)</dd><dt>어디</dt><dd>별도 사이트 → 가이드에 카드로 연결</dd><dt>누가</dt><dd>안상훈 님(만들지는 운영팀 · 안상훈 님이 판단)</dd></dl></div>
+  </div>
+  <div class="box note"><b>한 기능이 나오면</b> → ① 공지 1편(필수) + ② 사용 안내 1편(필수) + ③ 출시 안내(큰 기능만). 공지는 「알림」, 사용 안내는 「방법」, 출시 안내는 「이야기」를 맡아요.</div>
+</section>
+
+<section id="notice">
+  <h2><span class="n">1</span>공지 틀</h2>
+  <p class="lead">센터 대표님이 3초 안에 「내 일인지」 판단하게 — 배민 · 네이버 · 채널톡이 공통으로 맨 위에 「대상 · 날짜」를 고정해요.</p>
+  <ol class="skel">
+    <li><b>제목 = 날짜 + 바뀌는 일 한 문장</b><span>「11월부터 동반 예약을 쓸 수 있어요」 · 중요하면 앞에 [중요]. 기능 이름만 쓰지 않아요(토스 · 채널톡).</span></li>
+    <li><b>대상 · 적용일 상자</b><span>대상: 그룹수업 횟수제 이용권을 파는 센터 / 적용일: 2026. ○. ○(요일) / 할 일: 없음 · 설정 필요 중 하나.</span></li>
+    <li><b>한 줄 요약 + 영향 먼저</b><span>「쓰던 예약은 그대로예요. 상품에서 켠 센터만 바뀌어요.」 — 센터가 가장 궁금한 「내 데이터 괜찮나」부터(네이버).</span></li>
+    <li><b>무엇이 달라지나요?</b><span>바뀌기 전 → 바뀐 뒤 표 한 개(토스 · 배민). 바뀌는 것이 여럿이면 굵은 머리말 + 한 문장 3~4개(리니어).</span></li>
+    <li><b>무엇을 하면 되나요?</b><span>할 일이 있으면 1~3단계로만. 자세한 방법은 「사용 안내 보기 →」 링크 하나(리니어 방식 · 공지에 방법을 길게 쓰지 않음).</span></li>
+    <li><b>참고해 주세요 (예외 · 제한)</b><span>숫자로 짧게 한곳에: 「최대 5자리」「네이버 예약 자리는 표시 안 됨」(배민 「안내사항」 · 네이버 「참고해 주세요」).</span></li>
+    <li><b>끝 — 문의 상자 (모든 글 같은 모양)</b><span>「궁금한 점은 카카오톡으로 물어봐 주세요」 + <b>카카오톡 문의하기</b> 단추(가맹점은 카카오톡으로 문의해요).</span></li>
+  </ol>
+  <div class="ex"><span class="lab">예시 — 동반 예약 공지 첫 화면</span>
+    <b style="font-size:17px">이제 「동반 예약」으로 가족이 같은 수업을 함께 예약할 수 있어요</b><br>
+    <span style="color:var(--mute);font-size:13px">대상: 그룹수업 횟수제 이용권을 쓰는 센터 · 적용일: (출시일) · 할 일: 상품에서 켜기(선택)</span>
+    <p style="margin:8px 0 0">이용권 하나로 같은 수업에 최대 5자리까지 잡을 수 있어요. 켜지 않으면 지금과 똑같이 한 자리씩만 예약돼요.</p>
+  </div>
+  <details><summary>공지 분류 (목록 화면의 꼬리표)</summary><p>새 기능 · 바뀌는 점 · 점검 · 요금 · 행사 — 다섯 가지만. 목록은 「꼬리표 · 제목 · 날짜」 한 줄(배민 · 네이버). 작은 바뀜 여러 개는 한 달에 한 번 「이번 달 작은 업데이트」 글로 묶어요(채널톡 「놓치면 안 되는 업데이트」 · 토스 「알려드리고 싶은 소식」).</p></details>
+</section>
+
+<section id="guide">
+  <h2><span class="n">2</span>사용 안내 틀 (기본 매뉴얼)</h2>
+  <p class="lead">지금 새 가이드 사이트(AWS) 틀이 이미 이 순서예요. 레퍼런스를 보고 <b>노란 표시</b> 4개를 더해요.</p>
+  <ol class="skel">
+    <li><b>제목 = 하려는 일 (또는 센터가 묻는 말 그대로)</b><span>「직원을 [임직원 관리]에 등록하기」 · 문제 해결 글은 질문형 「입장이 거절돼요」(토스 · 스트라이프).</span></li>
+    <li><b>한 줄 결론 + 대상 · 화면 기준 날짜 <mark>+ 걸리는 시간 · 쉬움/보통</mark></b><span>「이름 · 휴대폰 번호 · 직급만 넣으면 등록돼요」 · 👤 대표 · 관리자 · 🖥️ 2026. 12. 3 화면 · ⏱️ 3분 · 쉬움(채널톡).</span></li>
+    <li><b>이 글의 순서 카드 + 따라 하기 시작</b><span>단계 제목만 보고 필요한 곳으로 바로 가요(노션 · 슬랙의 목차 막대와 같은 역할).</span></li>
+    <li><b><mark>먼저 확인하세요 (자주 틀리는 점 2~3개)</mark></b><span>단계 앞에 둬요 — 토스 「1원 인증」 글 방식. 예: 「휴대폰 번호가 이미 회원으로 있으면 등록이 안 돼요」.</span></li>
+    <li><b>단계 — 번호 + 한 줄 지시 + 그림 1장</b><span>지시는 「<span class="ui">임직원 등록</span>을 눌러요」처럼 누를 것이 먼저. 그림엔 <span class="cn">1</span> 번호, 아래 같은 번호로 한 줄 설명(카카오). 갈래(PC · 앱)는 소제목으로 나눠요.</span></li>
+    <li><b>참고해 주세요 · 이렇게 하면 편해요 · 꼭 확인해 주세요 (상자 3종)</b><span>본문 흐름을 끊지 않게 한두 줄. 글 한 편에 상자를 세 개 넘게 쓰지 않아요.</span></li>
+    <li><b>자주 묻는 질문 (접힘) <mark>+ 안 될 때는?</mark></b><span>질문은 증상 → 이유 → 할 일 순서. 「안 될 때는?」은 문제 해결 글 끝의 고정 칸(스트라이프).</span></li>
+    <li><b><mark>관련 글 2~3개 · 마지막 고친 날 · 문의 상자</mark></b><span>모든 글 같은 자리, 같은 모양(슬랙 · 배민 · 네이버 · 스트라이프 공통).</span></li>
+  </ol>
+  <div class="box tip"><b>글 하나 = 한 가지 일.</b> 채널톡 · 카카오 · 리니어 모두 「한 글에 소제목 12개 이상」이 가장 읽기 힘든 글이었어요. 단계가 8개를 넘으면 글을 나눠요.</div>
+</section>
+
+<section id="launch">
+  <h2><span class="n">3</span>출시 안내 틀 (특별판)</h2>
+  <p class="lead">정본 = <b><a href="출시안내-시작파일/지시문.md">출시안내-시작파일/</a></b>(「동반 예약 출시 안내」 10쪽을 만든 지시문 · 스타일 · 쪽 종류별 견본 · 만드는 도구). 견본 = <a href="틀-출시안내.html">틀-출시안내.html</a>. 이 순서를 그대로 써요.</p>
+  <div class="box warn"><b>출시 안내만 A4 세로 + PDF예요(12-04 대표님).</b> 나눠 주고 인쇄하는 특별판이라 쪽마다 주제 하나가 맞아요. 공지 · 사용 안내는 넓은 화면(글 720 · 그림 960)으로 둬요 — 가이드 그림 352장 중 79%가 가로로 넓은 관리자 웹 화면이라 A4 폭(약 680)에서는 단추 글자가 안 읽혀요.</div>
+  <div class="grid2">
+    <ol class="skel" style="margin:0">
+      <li><b>표지 — 결과 한 문장 + 숫자 3개</b><span>「가족과 함께 쓰는 이용권이 나왔어요」 · 5자리 · 1개 · 4곳</span></li>
+      <li><b>왜 — 그동안 이런 점이 힘드셨죠?</b><span>바뀌기 전 / 바뀐 뒤 그림 한 장</span></li>
+      <li><b>이것만 기억하세요 — 규칙 4개 카드</b><span>숫자 + 한 줄(최대 5자리 · 자리마다 차감 …)</span></li>
+    </ol>
+    <ol class="skel" style="margin:0" start="4">
+      <li style="counter-set:s 3"><b>화면별 사용법 — 관리자 웹 · 회원앱 · 강사앱 · 키오스크</b><span>쪽마다 「제목 한 줄 + 휴대폰 그림 + 1~4 단계」</span></li>
+      <li><b>바로 시작하기 — STEP 3개</b><span>상품 열기 → 켜기 → 회원에게 알리기</span></li>
+      <li><b>자주 묻는 질문 6개 + 문의</b><span>「화면은 예시이며 실제와 다를 수 있어요」 한 줄</span></li>
+    </ol>
+  </div>
+  <ul style="margin:12px 0 0;padding-left:18px">
+    <li><b>만드는 도구</b>: 맥 <code>python3 build.py &lt;작업 폴더&gt; &lt;파일 이름&gt; "&lt;제목&gt;"</code> · 윈도우 <code>node build-win.js …</code>(같은 결과 HTML · PDF · 쪽 사진 · 쪽 밖으로 나간 요소 수).</li>
+    <li><b>쪽마다 상자는 하나</b>, 이름은 키트와 같이 「참고해 주세요」(원본의 「알아 두세요」에서 이름만 바꿈 · 12-04).</li>
+    <li><b>화면 그림(목업)은 진짜 화면대로</b>: 그 갈래 코드의 화면을 먼저 읽고, 직접 띄운 화면과 견줘 다른 곳을 다 고쳐요. 아직 없는 화면은 지어 그리지 않아요.</li>
+    <li>운영팀 플러그인은 출시 안내를 만들지 않아요(개발 저장소를 읽고 앱을 띄워야 해서) — 안상훈 님 몫.</li>
+  </ul>
+  <div class="box note">출시 안내가 있어도 <b>공지 1편 + 사용 안내 1편은 꼭 따로</b> 만들어요. 출시 안내는 읽는 글, 사용 안내는 따라 하는 글이에요. 영상 · 움직이는 화면은 출시 안내에만 넣어요(기본 매뉴얼은 그림만 — 고칠 때 쉬움).</div>
+</section>
+
+<section id="tone">
+  <h2><span class="n">4</span>말투 — 쉽게 읽히게</h2>
+  <p class="lead">기능 이름(이용권 · 홀딩 · 동반 예약)은 그대로 두고, 그 둘레 말을 쉽게 바꿔요.</p>
+  <h3>열 가지 규칙</h3>
+  <table>
+    <tr><th style="width:34%">규칙</th><th>예</th></tr>
+    <tr><td>① 끝맺음은 「~해요 / ~돼요」 하나로</td><td>토스 · 배민 · 당근과 같은 말투. 지시는 「~해 주세요」.</td></tr>
+    <tr><td>② 제목 · 머리말은 기능 이름 말고 결과로</td><td>「동반 예약 기능」 → 「가족이 같은 수업을 함께 예약할 수 있어요」(채널톡 · 리니어)</td></tr>
+    <tr><td>③ 첫 문장이 결론</td><td>「환불은 판매 내역에서 해요.」를 먼저, 설명은 그 뒤(스트라이프).</td></tr>
+    <tr><td>④ 바디코디 용어는 처음 나올 때 한 줄 풀이</td><td>「홀딩은 이용권을 잠시 멈추는 거예요. 멈춘 날만큼 끝나는 날이 뒤로 가요.」(토스 · 채널톡)</td></tr>
+    <tr><td>⑤ 한 문장에 한 가지</td><td>쉼표로 세 가지를 잇지 않아요. 40자를 넘으면 나눠요.</td></tr>
+    <tr><td>⑥ 강조는 아껴서</td><td>굵은 글씨는 문단에 하나. 「절대!」 같은 센 말 · 느낌표 줄줄이 금지(토스 1원 인증 글의 반면교사). 이모지는 소제목에 한 종류만.</td></tr>
+    <tr><td>⑦ 개발자 말 금지</td><td>판정 · 행 · 데이터 · 서버 · 동기화 · 플래그 · 검증 대신 고객이 보는 것을 써요. 「정원 초과 검증」 → 「수업에 빈자리가 있어야 해요」. 본문에 영어 약어 금지: CRM → 관리자 웹 · FAQ → 자주 묻는 질문 · UI → 화면(출시 안내 쪽 이름표 WHY · GET STARTED 만 예외).</td></tr>
+    <tr><td>⑧ 한 뜻에는 한 낱말</td><td>늘 「자리」면 끝까지 「자리」. 좌석 · 인원으로 바꿔 쓰지 않아요. 규칙은 숫자 예로: 「1회 차감 수업에 세 자리가 출석하면 총 3회를 써요」.</td></tr>
+    <tr><td>⑨ 문장 속 「·」 줄 잇기 금지</td><td>낱말을 「·」로 줄줄이 잇지 않아요(화면 글자가 그런 때만 예외). 자랑하는 말(더 편리해졌어요 · 혁신적인)과 꾸미는 제목(한눈에 보기 · 총정리)도 쓰지 않아요.</td></tr>
+    <tr><td>⑩ 예시는 한 이야기로</td><td>예시 회원 · 수업 · 날짜 · 숫자(홍길동 · 김코치 · 패밀리 요가 · 12월 5일)를 처음부터 끝까지 같게 써서 숫자가 앞뒤로 맞게 해요. 센터마다 다른 규칙은 「센터 설정을 따라요」라고 써요.</td></tr>
+  </table>
+  <h3>말 바꿈표 (자주 나오는 것)</h3>
+  <table>
+    <tr><th>이렇게 쓰지 않고</th><th>이렇게 써요</th></tr>
+    <tr><td class="bad">~하시기 바랍니다 / ~하여 주시기 바랍니다</td><td class="good">~해 주세요</td></tr>
+    <tr><td class="bad">설정이 가능합니다</td><td class="good">정할 수 있어요</td></tr>
+    <tr><td class="bad">클릭 / 선택하십시오</td><td class="good">눌러요 / 골라요</td></tr>
+    <tr><td class="bad">해당 회원</td><td class="good">이 회원 · 그 회원</td></tr>
+    <tr><td class="bad">진행하실 수 있습니다</td><td class="good">할 수 있어요</td></tr>
+    <tr><td class="bad">반영됩니다 / 적용 시</td><td class="good">바뀌어요 / 켜면</td></tr>
+    <tr><td class="bad">미노출 · 비활성화</td><td class="good">안 보여요 · 꺼져 있어요</td></tr>
+    <tr><td class="bad">상기 내용 · 하기 참조</td><td class="good">위 내용 · 아래를 보세요</td></tr>
+    <tr><td class="bad">액세스 · 포스트된(번역투)</td><td class="good">들어가기 · 올린</td></tr>
+    <tr><td class="bad">OBT · API · 동기화(설명 없이)</td><td class="good">먼저 써 보기 · 연결 · 맞추기 (꼭 써야 하면 괄호 풀이)</td></tr>
+  </table>
+</section>
+
+<section id="ui">
+  <h2><span class="n">5</span>화면 규칙 (읽기 편한 모양)</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">글 안</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>메뉴 경로는 한 덩어리로: <span class="ui">고객관리 › OT/상담 관리</span> (CRM 화면 글자 그대로 · 단추를 여러 개 잇지 않음)</li>
+        <li>그림 위 표시는 가는 빨간 선(2px · 둥근 모서리) + 작은 <span class="cn">1</span> 번호, 그림 한 장에 번호 3개까지 · 키트 도구로 그려요</li>
+        <li>상자는 3종: <b>참고해 주세요</b>(파랑) · <b>이렇게 하면 편해요</b>(초록) · <b>꼭 확인해 주세요</b>(빨강). 이름은 네이버 · 슬랙 · 카카오비즈니스 「참고」, 애플 「팁」 참고</li>
+        <li>표는 「바뀌기 전 → 바뀐 뒤」「이 설정 → 이렇게 돼요」 두 꼴만</li>
+        <li>휴대폰 폭에서 표 · 그림이 넘치지 않게(자동 검사)</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">사이트 전체</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>첫 화면: 검색 + 자주 찾는 바로가기 + 새로 나온 기능 6개(가이드에 올라온 순)</li>
+        <li>메뉴는 CRM 메뉴 이름 그대로(이용권 · 회원 · 예약 …)</li>
+        <li>글마다 고유 주소 — 슬랙 · 카카오톡 답변에 한 건씩 링크(리니어)</li>
+        <li>소제목 옆 주소 복사, 글 왼쪽 위 「← 목록」</li>
+        <li>공지 목록: 꼬리표 · 제목 · 날짜 한 줄, 지난 달은 접어 둠</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="dev">
+  <h2><span class="n">6</span>개발팀에 부탁드리는 것</h2>
+  <p class="lead">새 기능이 나올 때 이 메모 하나만 넘겨 주시면, 클로드가 공지 · 사용 안내 초안을 바로 만들어요. 코드 설명은 필요 없어요.</p>
+  <table>
+    <tr><th style="width:26%">출시 메모 칸</th><th>예 (동반 예약)</th></tr>
+    <tr><td>① 기능 한 줄 (센터가 얻는 것)</td><td>이용권 하나로 같은 수업에 최대 5자리까지 예약</td></tr>
+    <tr><td>② 누가 쓰나요</td><td>대표 · 관리자(설정), 회원(예약), 강사(출결)</td></tr>
+    <tr><td>③ 어디서 — 화면 경로</td><td><span class="ui">이용권</span> → <span class="ui">상품 수정</span> → 「동반 예약 설정하기」 · 회원앱 수업 예약 · 강사앱 수업 상세 · 키오스크 오늘의 예약</td></tr>
+    <tr><td>④ 바뀌기 전 → 바뀐 뒤</td><td>계정 하나에 한 자리 → 이용권 하나로 여러 자리</td></tr>
+    <tr><td>⑤ 숫자 · 제한 · 예외</td><td>최대 5자리 · 일괄 출결 10자리 · 네이버 예약 자리는 표시 없음 · 얼굴인식은 1자리만</td></tr>
+    <tr><td>⑥ 출시일 · 켜는 방법</td><td>(출시일) · 상품마다 켜기</td></tr>
+    <tr><td>⑦ 볼 수 있는 화면</td><td>테스트 센터 이름 · 화면 주소(캡처는 클로드가 테스트 계정으로 직접)</td></tr>
+      </table>
+  <div class="box note"><b>화면 글자도 같은 말투로 부탁드려요.</b> 단추 · 안내 문구가 「~해요」체이고 가이드와 같은 단어면, 가이드에 쓴 단추 이름 <span class="ui">○○</span>이 화면과 그대로 맞아요. 예: 「저장하시겠습니까?」 → 「저장할까요?」 · 「처리되었습니다」 → 「저장했어요」(동반 예약 화면의 「총 2자리로 바꿨어요」가 좋은 예예요).</div>
+</section>
+
+<section id="site">
+  <h2><span class="n">7</span>따로 만든 사이트(특별판)를 가이드에 거는 법</h2>
+  <p class="lead">안상훈 님 센터 스토어 사이트처럼 저장소 · 사이트 서버가 따로여도 합칠 필요 없어요.</p>
+  <table>
+    <tr><th style="width:24%">방법</th><th>어떻게 보이나</th><th style="width:22%">어려움</th></tr>
+    <tr><td><b>① 카드 링크 (지금 추천)</b></td><td>가이드 글 · 「바디코디 소식」에 「출시 안내 보기 ↗」 카드. 누르면 그 사이트가 열려요.</td><td>매우 쉬움 — 우리 글에 주소 한 줄</td></tr>
+    <tr><td><b>② 우리 주소 아래 보이기</b></td><td><code>가이드주소/launch/center-store/</code> 로 열면 그 사이트가 그대로 보여요(가이드 사이트 서버(AWS)의 「주소 넘겨주기」 설정 · 개발팀).</td><td>쉬움 — 우리 사이트 설정 몇 줄. 그 사이트 그림 · 영상이 상대 주소라 될 것으로 봐요(시험 전)</td></tr>
+    <tr><td>③ 저장소 하나로 합치기</td><td>한 곳에서 관리</td><td>번거로움 — 만든 분 작업 방식이 바뀜</td></tr>
+  </table>
+  <div class="box tip">추천 순서: 지금은 ①, 가이드 도메인(crm-guide.bodycodi.com)을 새 AWS 사이트로 옮길 때 ②로 바꿔요. 저장소는 각자 그대로.</div>
+</section>
+
+<section id="ref">
+  <h2><span class="n">8</span>레퍼런스 — 실제로 읽은 글</h2>
+  <p class="lead">10개 서비스, 공지 · 도움말 글 38쪽을 열어 짜임 · 말투 · 화면 장치를 봤어요.</p>
+  <table class="ref">
+    <tr><th>서비스</th><th>가져온 것</th><th>본 글</th></tr>
+    <tr><td>채널톡</td><td>공지 맨 위 「게재일 · 대상」 상자 · 기능마다 「추천 대상 · 출시일」 · 걸리는 시간 · 난이도 · 「함께 보면 좋은 글」</td><td><a href="https://docs.channel.io/updates/ko/categories/d15480e4">업데이트 소식</a> · <a href="https://docs.channel.io/help/ko">도움말</a></td></tr>
+    <tr><td>토스</td><td>공지 소제목 「무엇이 달라지나요? → 어떤 도움이 → 무엇을 해야」 · 자주 틀리는 점 먼저 · 질문형 도움말 제목 · 「해결되지 않았다면」 상자</td><td><a href="https://toss.im/apps-in-toss/blog/update-26-09-23">앱인토스 공지</a> · <a href="https://support.toss.im/faq/127">1원 인증 도움말</a></td></tr>
+    <tr><td>배민 사장님광장</td><td>「누구에게 · 무엇이」 두 칸 요약 · 적용 일정 날짜+요일 · 「안내사항」 한곳에 · 공지 목록 꼬리표</td><td><a href="https://ceo.baemin.com/notice?page=1">공지</a> · <a href="https://ceo.baemin.com/guide/10982">가이드</a></td></tr>
+    <tr><td>당근 비즈니스</td><td>「~해요」 통일 · 단계마다 「무엇을 하는 단계인가요」 한 문장</td><td><a href="https://businessdaangn.gitbook.io/business.daangn">비즈니스 가이드</a></td></tr>
+    <tr><td>네이버 스마트플레이스</td><td>영향 먼저 한 줄 · 「일정 · 대상 · 영향」 이름표 · 안 되면 다음 행동</td><td><a href="https://help.naver.com/service/30026/contents/20513?lang=ko">도움말</a></td></tr>
+    <tr><td>카카오비즈니스</td><td>그림에 ➊➋➌ 번호 + 아래 같은 번호 설명</td><td><a href="https://kakaobusiness.gitbook.io/main/channel/start">채널 가이드</a></td></tr>
+    <tr><td>노션 · 슬랙</td><td>「누가 · 어떤 요금제」 칸 · 상자 종류 제한 · 오른쪽 목차 · 도움이 되었나요(이유 고르기)</td><td><a href="https://www.notion.com/ko/help/intro-to-databases">노션 도움말</a> · <a href="https://slack.com/intl/ko-kr/help/articles/115000769927">슬랙 도움말</a></td></tr>
+    <tr><td>리니어 · 스트라이프</td><td>공지는 짧게 + 사용 안내 링크 · 첫 문장이 결론 · 글마다 고유 주소 · 관련 글 카드</td><td><a href="https://linear.app/changelog">리니어 새 소식</a> · <a href="https://support.stripe.com/questions/how-to-refund-a-customer">스트라이프 도움말</a></td></tr>
+    <tr><td>사내 견본</td><td>출시 안내 틀 전체(왜 → 규칙 4개 → 화면별 → 바로 시작 → 질문)</td><td>동반 예약 출시 안내 PDF(10쪽)</td></tr>
+  </table>
+  <details><summary>따라 하지 않을 것</summary>
+    <ul><li>한 글에 소제목 12개 이상 · 요금표까지 몰아넣기(채널톡 · 카카오 · 리니어 일부)</li>
+    <li>공지는 「~합니다」, 도움말은 「~해요」로 말투가 갈리는 것(채널톡)</li>
+    <li>영어 · 약어를 풀이 없이(OBT · SLA · API) · 번역투(액세스 · 포스트된)</li>
+    <li>굵은 글씨 · 「절대!」 · ※ · ▲ 기호를 섞어 강조가 흐려지는 것(토스 1원 인증 · 카카오 공지)</li>
+    <li>한 문장마다 줄 바꾸기로 길어진 주간 소식(배민)</li></ul>
+  </details>
+</section>
+
+</main>
+<footer><div class="wrap">바디코디 공지 · 매뉴얼 형식 기준 v2 · 2026-12-04 · 레퍼런스는 공개 글을 읽고 정리(화면 사진은 저장하지 않음) · 고칠 곳은 운영본부 가이드 스레드에 남겨 주세요.</div></footer>
+</body>
+</html>

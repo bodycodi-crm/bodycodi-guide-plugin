@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동반 예약 켜고 쓰기 | 바디코디 이용 가이드 (틀 · 사용 안내)</title>
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/kit.css">
+</head>
+<!-- 틀 · 사용 안내 (8칸) — 기준: 공지-매뉴얼-형식기준-01 2절
+     ① 제목 ② 한 줄 결론 + 대상 · 화면 기준 · 걸리는 시간 ③ 이 글의 순서 ④ 먼저 확인하세요
+     ⑤ 단계(번호 + 지시 + 화면 틀) ⑥ 참고해 주세요 · 주의 ⑦ 자주 묻는 질문 + 안 될 때는 ⑧ 관련 글 · 고친 날 · 문의
+     내부용: 위 스위치를 누르면 body 에 internal 이 붙어 「k-only-internal」 칸이 보여요. 고객에게 보낼 땐 고객용으로 두고 저장해요. -->
+<body>
+
+<div class="k-band k-only-internal" role="note"><i>내부용</i><span>고객에게 보내지 마세요 · 정책 근거와 문의 대응 문구가 들어 있어요</span></div>
+
+<header class="k-top"><div class="k-wrap k-top-in">
+  <a class="k-brand" href="00-키트-한눈에.html">바디코디</a>
+  <span class="k-kind">이용 가이드 · 예약</span>
+  <div class="k-seg" role="group" aria-label="보는 사람">
+    <button type="button" data-mode="customer" aria-pressed="true">고객용</button>
+    <button type="button" data-mode="internal" aria-pressed="false">내부용</button>
+  </div>
+</div></header>
+
+<main>
+<div class="k-wrap">
+  <nav class="k-crumb">이용 가이드 › 예약 · 수업</nav>
+
+  <!-- ①②③ 글 첫 화면 -->
+  <section class="k-hero">
+    <div>
+      <span class="k-pill">예약 · 사용 방법</span>
+      <h1 class="k-h1" style="margin-top:16px">가족이 같은 수업을 <span class="k-hl">함께 예약</span>하게 하기</h1>
+      <p class="k-lead"><b>이용권 상품에서 「동반 예약 설정하기」만 켜면 돼요.</b> 회원은 수업을 예약할 때 자리 수를 골라 최대 5자리까지 함께 잡아요.</p>
+      <div class="k-chips">
+        <span class="k-chip"><i>👤</i>대표 · 관리자</span>
+        <span class="k-chip"><i>🖥️</i>2026. 11 화면 기준</span>
+        <span class="k-chip"><i>⏱️</i>3분 · 쉬움</span>
+      </div>
+    </div>
+    <div>
+      <div class="k-toc">
+        <div class="k-toc-h">이 글의 순서<span>4단계</span></div>
+        <ol>
+          <li><a href="#check"><span class="k-no is-soft">!</span><span class="k-tx">먼저 확인하세요</span><i>›</i></a></li>
+          <li><a href="#s1"><span class="k-no">1</span><span class="k-tx">관리자 웹 · 상품에서 켜기</span><i>›</i></a></li>
+          <li><a href="#s2"><span class="k-no">2</span><span class="k-tx">회원앱 · 자리 수 골라 예약</span><i>›</i></a></li>
+          <li><a href="#s3"><span class="k-no">3</span><span class="k-tx">강사앱 · 자리마다 출석</span><i>›</i></a></li>
+          <li><a href="#s4"><span class="k-no">4</span><span class="k-tx">키오스크 · 온 인원만큼 출석</span><i>›</i></a></li>
+          <li><a href="#faq"><span class="k-no is-soft">Q</span><span class="k-tx">자주 묻는 질문 · 안 될 때는</span><i>›</i></a></li>
+        </ol>
+      </div>
+      <a class="k-start-btn" href="#check">따라 하기 시작<span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <!-- ④ 먼저 확인하세요 -->
+  <section class="k-sec" id="check">
+    <div class="k-sec-head"><span class="k-eyebrow">시작하기 전에</span><h2 class="k-h2">먼저 확인하세요</h2></div>
+    <div class="k-two">
+      <div class="k-box is-warn" style="margin-top:0"><span class="k-box-t">자주 틀리는 점</span>
+        <ul>
+          <li><b>그룹수업 횟수제 이용권</b>에서만 켤 수 있어요. 기간제 · 개인레슨 상품에는 보이지 않아요.</li>
+          <li>켜면 그 상품으로 <b>이미 판매한 이용권에도 바로</b> 적용돼요.</li>
+          <li>얼굴인식이나 앱 코드로 입장하면 <b>한 자리만</b> 출석돼요.</li>
+        </ul>
+      </div>
+      <div><h3 style="margin:0 0 8px;font-size:16px">이 글에서 쓰는 말</h3>
+        <ul>
+          <li><b>동반 예약</b>은 회원 한 명이 같은 수업에 여러 자리를 잡는 거예요.</li>
+          <li><b>자리</b>는 수업 정원 한 칸이에요. 자리마다 정원 1명을 차지해요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 내부용 — 정책 근거 · 예외와 주의 · 문의 대응 문구 -->
+  <section class="k-internal k-only-internal" aria-label="내부용 칸">
+    <span class="k-internal-lab">내부용 · 고객에게 보내지 마세요</span>
+    <h3>정책 근거</h3>
+    <div class="k-tw"><table class="k-table">
+      <tr><th style="width:30%">규칙</th><th>이렇게 돼요</th><th style="width:22%">근거</th></tr>
+      <tr><td>최대 자리 수</td><td>본인 포함 한 수업에 5자리. 자리마다 정원 1명</td><td>출시 안내 3쪽</td></tr>
+      <tr><td>차감</td><td>출석한 자리마다 수업에 설정된 횟수를 차감. 차감 없는 수업은 쓰지 않음</td><td>출시 안내 3 · 10쪽</td></tr>
+      <tr><td>이용제한 · 최대 예약권</td><td>몇 자리를 잡아도 수업 1회로 셈. 한 번에 취소하면 예약 취소권 1회</td><td>출시 안내 3쪽</td></tr>
+      <tr><td>동반 예약을 끄면</td><td>이미 잡은 예약은 그대로, 그 뒤 새 예약부터 한 자리만</td><td>출시 안내 10쪽</td></tr>
+    </table></div>
+    <h3>예외와 주의</h3>
+    <ul class="k-list">
+      <li>예약대기 · 자동예약은 1자리만 돼요.</li>
+      <li>네이버 예약으로 들어온 자리에는 동반 표시가 붙지 않아요.</li>
+      <li>결석 자리를 예약으로 되돌릴 때는 수업에 빈자리가 있어야 해요.</li>
+      <li>강사앱 일괄 출결은 한 번에 최대 10자리예요.</li>
+      <li>키오스크에서 체크인하는 사이 자리가 바뀌면 「다시 체크인해 주세요」 안내가 떠요.</li>
+    </ul>
+    <h3>문의 대응 문구</h3>
+    <div class="k-say"><b>「아이도 회원 가입을 해야 하나요?」</b>아니요, 이용권을 가진 회원 한 분의 계정으로 여러 자리를 잡아요. 휴대폰이 없는 아이도 함께 예약할 수 있어요.</div>
+    <div class="k-say"><b>「한 명이 못 오면 어떻게 하나요?」</b>회원앱에서 자리 수만 줄이면 돼요. 현장에서는 온 인원만큼만 출석 처리해 주세요. 출석한 자리만 차감돼요.</div>
+  </section>
+
+  <!-- ⑤ 단계 -->
+  <section class="k-sec" id="steps">
+    <div class="k-sec-head"><span class="k-eyebrow">따라 하기</span><h2 class="k-h2">네 단계로 끝나요</h2></div>
+
+    <div class="k-step" id="s1">
+      <div>
+        <span class="k-step-no">1단계</span>
+        <span class="k-step-where">관리자 웹 · 대표 · 관리자</span>
+        <h3 class="k-h2">이용권 상품에서 동반 예약을 켜요</h3>
+        <ol class="k-ol">
+          <li><b><span class="k-path"><span class="ui">이용권</span><span class="k-arr">›</span><span class="ui">상품 수정</span></span>을 눌러요.</b>그룹수업 횟수제 상품을 골라요.</li>
+          <li><b>「동반 예약 설정하기」를 체크해요.</b><span class="cn">1</span> 체크 칸이에요. 켜면 아래에 규칙 네 줄이 보여요.</li>
+          <li><b><span class="ui">저장</span>을 눌러요.</b>상품 목록의 「동반 이용권」 필터로 켠 상품만 모아 볼 수 있어요.</li>
+        </ol>
+        <p>스케줄러 예약 팝업에서도 「자리 수」를 골라 회원 대신 예약할 수 있어요.</p>
+      </div>
+      <figure class="k-step-fig">
+        <div class="k-frame-browser">
+          <div class="k-fb-bar"><span class="k-fb-dots" aria-hidden="true"></span><span class="k-fb-title">이용권 상품 수정</span></div>
+          <div class="k-shot">화면 그림 자리<small>관리자 웹 캡처 · 번호는 빨간 상자로 3개까지</small></div>
+        </div>
+        <figcaption class="k-fig-cap"><span class="cn">1</span> 동반 예약 설정하기</figcaption>
+      </figure>
+    </div>
+
+    <div class="k-step is-phone" id="s2">
+      <div>
+        <span class="k-step-no">2단계</span>
+        <span class="k-step-where">회원앱 · 회원</span>
+        <h3 class="k-h2">회원은 예약할 때 자리 수만 골라요</h3>
+        <ol class="k-ol">
+          <li><b>「동반」 배지가 붙은 이용권을 골라요.</b>예약할 자리 수가 나타나요.</li>
+          <li><b><span class="cn">1</span> 자리 수를 늘려요.</b>남은 정원과 쓸 수 있는 횟수 안에서 최대 5자리까지예요.</li>
+          <li><b>예약 단추를 눌러요.</b>홈과 예약 목록에 <span class="k-badge">동반 · 총 3자리</span>로 보여요.</li>
+        </ol>
+        <p class="k-p">인원이 바뀌면 <span class="ui">자리 추가</span>로 늘리고, 예약 취소에서 줄일 자리 수만 골라요. 나중에 잡은 자리부터 취소돼요.</p>
+      </div>
+      <figure class="k-step-fig">
+        <div class="k-frame-phone"><div class="k-shot">화면 그림 자리<small>회원앱 · 수업 예약</small></div></div>
+        <figcaption class="k-fig-cap"><span class="cn">1</span> 예약할 자리 수</figcaption>
+      </figure>
+    </div>
+
+    <div class="k-step is-phone" id="s3">
+      <div>
+        <span class="k-step-no">3단계</span>
+        <span class="k-step-where">강사앱 · 강사</span>
+        <h3 class="k-h2">강사는 온 자리만 골라 출석해요</h3>
+        <ol class="k-ol">
+          <li><b>수업 상세에서 예약 회원을 봐요.</b>같은 회원의 자리는 <span class="k-badge">동반 1/3</span>처럼 번호가 붙어요.</li>
+          <li><b>온 자리만 눌러 골라요.</b>고른 자리는 파란 테두리로 보여요.</li>
+          <li><b><span class="ui">출석처리</span>를 눌러요.</b>「2자리를 일괄 출석처리 할까요?」처럼 자리 수로 한 번 더 확인해요.</li>
+        </ol>
+      </div>
+      <figure class="k-step-fig">
+        <div class="k-frame-phone"><div class="k-shot">화면 그림 자리<small>강사앱 · 수업 상세</small></div></div>
+      </figure>
+    </div>
+
+    <div class="k-step is-phone" id="s4">
+      <div>
+        <span class="k-step-no">4단계</span>
+        <span class="k-step-where">키오스크 · 회원</span>
+        <h3 class="k-h2">입구에서 온 인원만큼 출석해요</h3>
+        <ol class="k-ol">
+          <li><b>「오늘의 예약」에서 수업 카드를 골라요.</b>동반 자리는 카드 한 장으로 묶여 보여요.</li>
+          <li><b>출석할 인원을 맞춰요.</b>처음에는 예약한 자리 수 전체가 골라져 있어요. 두 명만 왔다면 2로 줄여요.</li>
+          <li><b><span class="ui">선택한 수업에 출석할게요</span>를 눌러요.</b>고른 만큼만 출석 · 차감돼요.</li>
+        </ol>
+      </div>
+      <figure class="k-step-fig">
+        <div class="k-frame-phone is-kiosk"><div class="k-shot">화면 그림 자리<small>키오스크 · 오늘의 예약</small></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ⑥ 참고해 주세요 · 주의 -->
+  <section class="k-sec">
+    <div class="k-two">
+      <div class="k-box is-note" style="margin-top:0"><span class="k-box-t">참고해 주세요</span>일일 · 주간 이용제한과 최대 예약권은 몇 자리를 잡아도 수업 1회로 세요.</div>
+      <div class="k-box is-warn" style="margin-top:0"><span class="k-box-t">꼭 확인해 주세요</span>예약대기와 자동예약은 1자리만 돼요. 얼굴인식 · 앱 코드 입장도 1자리만 출석돼요.</div>
+    </div>
+  </section>
+
+  <!-- ⑦ 자주 묻는 질문 + 안 될 때는 -->
+  <section class="k-sec" id="faq">
+    <div class="k-two">
+      <div>
+        <div class="k-sec-head" style="margin-bottom:8px"><h2 class="k-h2">자주 묻는 질문</h2></div>
+        <details class="k-faq"><summary>이미 판매한 이용권은 어떻게 되나요?</summary><div class="k-ans">상품에 동반 예약을 켜면, 그 상품으로 이미 판매한 회원 이용권에도 바로 적용돼요.</div></details>
+        <details class="k-faq"><summary>횟수는 어떻게 차감되나요?</summary><div class="k-ans">출석한 자리마다 수업에 설정된 횟수를 차감해요. 차감이 없는 수업은 이용 횟수를 쓰지 않아요.</div></details>
+        <details class="k-faq"><summary>나중에 동반 예약을 끄면 어떻게 되나요?</summary><div class="k-ans">이미 잡은 예약은 그대로 두고, 그 뒤 새 예약부터 한 자리만 예약돼요.</div></details>
+      </div>
+      <div class="k-trouble" style="margin-top:0">
+        <h3>안 될 때는?</h3>
+        <dl>
+          <dt>상품에 설정 칸이 안 보여요</dt><dd>그룹수업 · 횟수제 상품인지 확인해 주세요.</dd>
+          <dt>회원앱에 자리 수가 안 나와요</dt><dd>이용권에 「동반」 배지가 있는지, 남은 정원 · 횟수가 있는지 확인해 주세요.</dd>
+          <dt>한 자리만 출석됐어요</dt><dd>얼굴인식 · 앱 코드 입장이에요. 나머지는 체크인 화면 · 키오스크 · 강사앱에서 출석해 주세요.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ 관련 글 · 고친 날 · 문의 -->
+  <section class="k-sec">
+    <h2 class="k-h3">함께 보면 좋은 글</h2>
+    <div class="k-cards" style="margin-top:12px">
+      <a class="k-card" href="#"><span class="k-card-k">예약</span><b>수업 정원 바꾸기</b><p>자리 수를 늘리기 전에 정원을 확인해요.</p></a>
+      <a class="k-card" href="#"><span class="k-card-k">출석</span><b>출석 · 결석 처리하기</b><p>못 온 자리를 결석으로 바꿔요.</p></a>
+      <a class="k-card" href="#"><span class="k-card-k">이용권</span><b>이용권 상품 만들기</b><p>그룹수업 횟수제 상품을 새로 만들어요.</p></a>
+    </div>
+    <p class="k-updated">마지막으로 고친 날 · (고친 날)</p>
+    <div class="k-contact">
+      <div><b>궁금한 점이 남았나요?</b><p>카카오톡으로 물어봐 주세요. 이 글 주소를 함께 보내 주시면 더 빨리 도와드려요.</p></div>
+      <a class="k-btn is-main" href="https://pf.kakao.com/_WaLZC/chat" target="_blank" rel="noopener">카카오톡 문의하기</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="k-foot"><div class="k-wrap">바디코디 이용 가이드 · 화면은 이해를 돕기 위한 예시이며 실제와 다를 수 있어요.</div></footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.k-seg button');
+  function set(mode){
+    document.body.classList.toggle('internal',mode==='internal');
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===mode));});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.mode);});});
+  if(location.hash==='#internal')set('internal');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+/* =====================================================================
+   바디코디 가이드 디자인 키트 v2 — kit.css (12-04 · 폭 · 상자 이름 · 그림 번호 · 단추 표시 고침)
+   공지 · 사용 안내(매뉴얼) · 출시 안내가 모두 이 파일 하나를 함께 써요.
+   틀마다 따로 스타일을 만들지 않아요. 새 모양이 필요하면 여기 부품으로 더해요.
+   이어받은 곳: 가이드사이트-AWS/assets/site.css (색 · 글꼴 · .ui · 글 첫 화면 카드)
+   ===================================================================== */
+
+@font-face{font-family:"Pretendard Variable";src:url(fonts/PretendardVariable.woff2) format("woff2-variations"),url(fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
+
+/* ---------- 1. 기준값 (바꿀 때는 여기만) ---------- */
+:root{
+  /* 색 — 파랑 하나 + 보조 청록. 빨강은 「주의」와 그림 번호에만 */
+  --k-ink:#101828;      /* 제목 · 본문 진한 글 */
+  --k-ink2:#475467;     /* 보통 본문 */
+  --k-ink3:#8B95A1;     /* 날짜 · 보조 글 */
+  --k-line:#E4E9F2;     /* 선 */
+  --k-fill:#F2F4F6;     /* 회색 면 */
+  --k-page:#F4F6FC;     /* 바탕 면 */
+  --k-white:#FFFFFF;
+  --k-blue:#004FEC;     /* 주 색 */
+  --k-blue-d:#003DC0;
+  --k-blue-w:#EEF3FF;
+  --k-teal:#0E7C7B;     /* 보조 색 (PDF 「동반」 배지 · 규칙 카드) */
+  --k-teal-w:#E6F6F5;
+  --k-red:#D92D20;      /* 주의 */
+  --k-mark:#F04438;     /* 그림 위 표시 · 그림 번호 (12-04 조금 밝게) */
+  --k-green:#067647;    /* 「이렇게 하면 편해요」 */
+  --k-green-w:#ECFDF3;
+  --k-red-w:#FEF3F2;
+  --k-amber:#B25E00;    /* 내부용 · 점검 */
+  --k-amber-w:#FFF6E5;
+
+  /* 글자 크기 단계 */
+  --k-fs-xs:12px; --k-fs-sm:14px; --k-fs-md:16px; --k-fs-lg:18px;
+  --k-fs-xl:22px; --k-fs-2xl:28px; --k-fs-3xl:36px; --k-fs-4xl:44px;
+  --k-lh:1.65; --k-lh-tight:1.3;
+
+  /* 간격 — 4 · 8 단위 */
+  --k-sp-1:4px; --k-sp-2:8px; --k-sp-3:12px; --k-sp-4:16px; --k-sp-5:20px;
+  --k-sp-6:24px; --k-sp-8:32px; --k-sp-10:40px; --k-sp-12:48px; --k-sp-16:64px;
+
+  /* 둥근 모서리 */
+  --k-r-sm:8px; --k-r-md:12px; --k-r-lg:16px; --k-r-xl:24px; --k-r-pill:999px;
+
+  /* 그림자 — 두 가지만 */
+  --k-sh-1:0 2px 8px rgba(16,24,40,.05);
+  --k-sh-2:0 12px 32px rgba(16,40,110,.08);
+
+  /* 폭 */
+  /* 12-04 레퍼런스 실측(1920 폭): 본문 글 폭 토스 613~653 · 리니어 650 · 슬랙 620 · 카카오비즈니스 약 770 · 노션 784~804
+     → 글 720 · 사진 · 넓은 칸 960 으로 가운데에 모아요. 아주 넓은 모니터에서도 더 넓히지 않아요. */
+  --k-max:960px;        /* 사진 · 첫 화면 카드 · 표가 쓰는 폭 */
+  --k-text:720px;       /* 글 읽기 폭 */
+}
+
+/* ---------- 2. 바탕 ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--k-ink);background:var(--k-white);line-height:var(--k-lh);letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-size:var(--k-fs-md)}
+a{color:var(--k-blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%;height:auto}
+b,strong{font-weight:700;color:var(--k-ink)}
+:focus-visible{outline:2px solid var(--k-blue);outline-offset:2px;border-radius:4px}
+
+.k-wrap{max-width:calc(var(--k-max) + 80px);margin:0 auto;padding:0 40px}
+.k-text{max-width:var(--k-text)}
+.k-muted{color:var(--k-ink3);font-size:var(--k-fs-sm)}
+
+/* 위 띠 */
+.k-top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--k-line)}
+.k-top-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--k-sp-4);height:60px}
+.k-brand{font-weight:800;font-size:var(--k-fs-md);color:var(--k-ink);letter-spacing:-.03em}
+.k-brand:hover{text-decoration:none}
+.k-kind{font-size:var(--k-fs-sm);color:var(--k-ink3);font-weight:600}
+
+/* 아래 띠 */
+.k-foot{margin-top:var(--k-sp-16);border-top:1px solid var(--k-line);background:var(--k-page)}
+.k-foot .k-wrap{padding-top:var(--k-sp-6);padding-bottom:var(--k-sp-8);font-size:var(--k-fs-sm);color:var(--k-ink3)}
+
+/* ---------- 3. 제목 · 구역 ---------- */
+.k-h1,.k-h2{text-wrap:balance}
+.k-h1{font-size:var(--k-fs-4xl);line-height:1.22;font-weight:800;letter-spacing:-.04em}
+.k-h1 .k-hl{color:var(--k-blue)}
+.k-h2{font-size:var(--k-fs-2xl);line-height:var(--k-lh-tight);font-weight:800;letter-spacing:-.035em}
+.k-h2 .k-hl{color:var(--k-blue)}
+.k-h3{font-size:var(--k-fs-lg);line-height:1.4;font-weight:700;margin-top:var(--k-sp-6)}
+.k-lead{font-size:var(--k-fs-lg);color:var(--k-ink2);margin-top:var(--k-sp-3);max-width:var(--k-text)}
+.k-p{color:var(--k-ink2);margin-top:var(--k-sp-3)}
+.k-eyebrow{display:block;font-size:var(--k-fs-sm);font-weight:800;color:var(--k-blue);margin-bottom:var(--k-sp-2)}
+.k-sec{padding-top:var(--k-sp-12)}
+.k-sec + .k-sec{margin-top:var(--k-sp-4);border-top:1px solid var(--k-line)}
+.k-sec-head{margin-bottom:var(--k-sp-6)}
+.k-list{margin:var(--k-sp-3) 0 0 var(--k-sp-5);color:var(--k-ink2)}
+.k-list li{margin-top:var(--k-sp-1)}
+
+/* ---------- 4. 글 안 작은 부품 ---------- */
+/* 단추 표시 — CRM 화면 글자 그대로 */
+/* 12-04: 입체 키캡(아래 두꺼운 테두리)을 빼고 노션 · 토스 문서처럼 옅은 회색 면 + 가는 선 */
+.ui{display:inline;background:#F2F4F6;border:1px solid rgba(16,24,40,.06);border-radius:6px;padding:1px 6px;margin:0 1px;font-size:.92em;font-weight:600;color:var(--k-ink);line-height:1.5;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* 메뉴 경로 — 단추를 여러 개 잇지 않고 한 덩어리 안에 「›」로 */
+.k-path{display:inline;background:#F2F4F6;border:1px solid rgba(16,24,40,.06);border-radius:6px;padding:1px 7px;margin:0 1px;font-size:.92em;font-weight:600;color:var(--k-ink);white-space:nowrap}
+.k-path .ui{background:none;border:0;padding:0;margin:0;font-size:1em}
+.k-path .k-arr{margin:0 5px;color:#98A2B3;font-weight:400}
+/* 그림 번호 — 그림 위 빨간 상자 번호와 같은 모양 */
+/* 12-04: 20→18 · 굵기 800→700 · 그림 위 표시(가는 선 + 작은 번호)와 같은 색 */
+.cn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--k-mark);color:#fff;font-size:11px;font-weight:700;line-height:1;vertical-align:-2px;margin:0 3px 0 1px;letter-spacing:0;font-variant-numeric:tabular-nums}
+/* 「동반」 같은 화면 속 배지 */
+.k-badge{display:inline-block;padding:0 8px;border-radius:6px;background:var(--k-teal-w);color:var(--k-teal);font-size:.85em;font-weight:700;line-height:1.7;white-space:nowrap}
+
+/* 칩 — 대상 · 날짜 · 걸리는 시간 */
+.k-chips{display:flex;flex-wrap:wrap;gap:var(--k-sp-2)}
+.k-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 8px;border-radius:var(--k-r-pill);background:var(--k-white);border:1px solid var(--k-line);font-size:var(--k-fs-sm);font-weight:600;color:var(--k-ink);white-space:nowrap}
+.k-chip i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--k-blue-w);font-style:normal;font-size:12px}
+
+/* 공지 꼬리표 5종 */
+.k-tag{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:var(--k-r-sm);font-size:13px;font-weight:700;white-space:nowrap}
+.k-tag.is-new{background:var(--k-blue-w);color:var(--k-blue)}
+.k-tag.is-change{background:var(--k-teal-w);color:var(--k-teal)}
+.k-tag.is-check{background:var(--k-amber-w);color:var(--k-amber)}
+.k-tag.is-price{background:var(--k-fill);color:var(--k-ink)}
+.k-tag.is-event{background:#FDF2FA;color:#C11574}
+.k-tag.is-imp{background:var(--k-red);color:#fff}
+.k-tags{display:flex;flex-wrap:wrap;align-items:center;gap:var(--k-sp-2)}
+
+/* 알림 상자 3종 (12-04 이름 바꿈 · 글 한 편에 상자 3개까지)
+   파랑 is-note 「참고해 주세요」 — 슬랙 · 카카오비즈니스 「참고」, 애플 「참고」
+   초록 is-tip  「이렇게 하면 편해요」 — 애플 「팁」, 노션 「도움말」
+   빨강 is-warn 「꼭 확인해 주세요」 — 카카오비즈니스 「확인해 주세요 · 주의」 */
+.k-box{position:relative;border-radius:var(--k-r-md);padding:var(--k-sp-4) var(--k-sp-5) var(--k-sp-4) 46px;margin-top:var(--k-sp-4);font-size:15px;color:var(--k-ink2);max-width:var(--k-text)}
+.k-box:before{position:absolute;left:16px;top:17px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;color:#fff;line-height:1}
+.k-box .k-box-t{display:block;font-size:15px;font-weight:700;margin-bottom:2px}
+.k-box.is-note{background:#F3F6FD}
+.k-box.is-note:before{content:"i";background:var(--k-blue);font-family:Georgia,serif;font-style:italic}
+.k-box.is-note .k-box-t{color:var(--k-blue)}
+.k-box.is-tip{background:var(--k-green-w)}
+.k-box.is-tip:before{content:"✓";background:var(--k-green)}
+.k-box.is-tip .k-box-t{color:var(--k-green)}
+.k-box.is-warn{background:var(--k-red-w)}
+.k-box.is-warn:before{content:"!";background:var(--k-red)}
+.k-box.is-warn .k-box-t{color:var(--k-red)}
+.k-box ul{margin:var(--k-sp-1) 0 0 var(--k-sp-5)}
+
+/* 대상 · 적용일 상자 (공지 맨 위) */
+.k-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--k-sp-4);margin-top:var(--k-sp-6);padding:var(--k-sp-5) var(--k-sp-6);border-radius:var(--k-r-lg);background:var(--k-page);border:1px solid var(--k-line)}
+.k-facts dt{font-size:13px;font-weight:700;color:var(--k-ink3)}
+.k-facts dd{font-weight:700;color:var(--k-ink);margin-top:2px}
+
+/* 표 — 「바뀌기 전 → 바뀐 뒤」「이 설정 → 이렇게 돼요」 두 꼴만 */
+.k-tw{overflow-x:auto;margin-top:var(--k-sp-4);-webkit-overflow-scrolling:touch}
+.k-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.55}
+.k-table th{background:var(--k-fill);color:var(--k-ink2);font-weight:700;text-align:left;padding:11px 14px;font-size:var(--k-fs-sm)}
+.k-table th:first-child{border-radius:10px 0 0 10px}.k-table th:last-child{border-radius:0 10px 10px 0}
+.k-table td{padding:12px 14px;border-bottom:1px solid var(--k-line);vertical-align:top;color:var(--k-ink2)}
+.k-table td:first-child{color:var(--k-ink);font-weight:700}
+
+/* ---------- 5. 글 첫 화면 (사용 안내) ---------- */
+.k-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--k-sp-8);align-items:start;margin-top:var(--k-sp-6);padding:var(--k-sp-10);border-radius:28px;background:linear-gradient(135deg,#fff 0%,#F5F7FC 100%);border:1px solid var(--k-line);box-shadow:var(--k-sh-2)}
+.k-hero .k-chips{margin-top:var(--k-sp-5)}
+.k-crumb{font-size:13px;color:var(--k-ink3);padding-top:var(--k-sp-6)}
+.k-pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:var(--k-r-pill);background:var(--k-blue);color:#fff;font-size:var(--k-fs-sm);font-weight:800}
+
+/* 「이 글의 순서」 카드 */
+.k-toc{padding:var(--k-sp-5);border-radius:22px;background:linear-gradient(155deg,#fff 0%,#F3F7FF 100%);border:1px solid #D6E2FF}
+.k-toc-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-bottom:var(--k-sp-3);font-size:15px;font-weight:800}
+.k-toc-h span{font-size:var(--k-fs-xs);font-weight:800;color:var(--k-blue);background:var(--k-blue-w);border-radius:var(--k-r-pill);padding:4px 10px}
+.k-toc ol{list-style:none;display:grid;gap:var(--k-sp-2)}
+.k-toc a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:var(--k-sp-3);padding:10px 12px;border-radius:var(--k-r-md);background:#fff;border:1px solid #DCE6FF;font-size:15px;font-weight:700;color:var(--k-ink)}
+.k-toc a:hover{text-decoration:none;border-color:var(--k-blue)}
+.k-toc .k-no{display:grid;place-items:center;width:28px;height:28px;border-radius:var(--k-r-sm);background:var(--k-blue);color:#fff;font-size:13px;font-weight:800}
+.k-toc .k-no.is-soft{background:var(--k-blue-w);color:var(--k-blue)}
+.k-toc .k-tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-toc i{font-style:normal;color:var(--k-ink3)}
+.k-start-btn{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:var(--k-sp-3);margin-top:var(--k-sp-4);padding:12px 12px 12px 24px;border-radius:var(--k-r-pill);background:var(--k-blue);color:#fff;font-size:var(--k-fs-md);font-weight:800}
+.k-start-btn:hover{text-decoration:none;background:var(--k-blue-d)}
+.k-start-btn span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2)}
+
+/* ---------- 6. 단계 — 글 왼쪽 · 화면 그림 오른쪽 ---------- */
+/* 12-04: 글 → 그림 순서로 한 줄에 쌓아요(레퍼런스 6곳 모두 이 모양). 글은 720, 그림은 960 까지 */
+.k-step{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--k-sp-6);align-items:start;padding:var(--k-sp-10) 0;border-top:1px solid var(--k-line)}
+.k-step > div:first-child{max-width:var(--k-text)}
+.k-step.is-phone{grid-template-columns:minmax(0,1fr) 260px;gap:var(--k-sp-10)}
+.k-sec-head + .k-step{border-top:0;padding-top:var(--k-sp-4)}
+.k-step-no{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--k-r-pill);background:var(--k-blue-w);color:var(--k-blue);font-size:15px;font-weight:800}
+.k-step-where{display:block;font-size:13px;font-weight:700;color:var(--k-ink3);margin-top:var(--k-sp-3)}
+.k-step .k-h2{font-size:var(--k-fs-xl);margin-top:var(--k-sp-2)}
+.k-step-fig{position:static}
+
+/* 번호 목록 — 「누를 것」 먼저 쓰는 지시 */
+.k-ol{list-style:none;counter-reset:k;margin-top:var(--k-sp-4)}
+.k-ol>li{counter-increment:k;position:relative;padding-left:44px;margin-top:var(--k-sp-4);color:var(--k-ink2)}
+.k-ol>li:before{content:counter(k);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;background:var(--k-blue);color:#fff;font-weight:800;font-size:var(--k-fs-sm);display:grid;place-items:center}
+.k-ol>li>b{display:block;color:var(--k-ink)}
+.k-ol.is-soft>li:before{background:var(--k-blue-w);color:var(--k-blue);border-radius:50%}
+
+/* ---------- 7. 화면 틀 2종 (안에 그림 한 장) ---------- */
+/* 브라우저 창 틀 — CRM 관리자 웹 화면용 */
+.k-frame-browser{border:1px solid var(--k-line);border-radius:var(--k-r-lg);background:#fff;box-shadow:var(--k-sh-2);overflow:hidden}
+.k-fb-bar{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:var(--k-sp-3);height:40px;padding:0 var(--k-sp-4);background:#F2F4F7;border-bottom:1px solid var(--k-line)}
+.k-fb-dots{width:10px;height:10px;border-radius:50%;background:#D0D5DD;box-shadow:14px 0 0 #D0D5DD,28px 0 0 #D0D5DD}
+.k-fb-title{font-size:13px;color:var(--k-ink3);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-frame-browser .k-shot{aspect-ratio:16/10}
+/* 휴대폰 틀 — 회원앱 · 강사앱용 */
+.k-frame-phone{position:relative;width:100%;max-width:260px;margin:0 auto;padding:12px;border-radius:44px;background:#111418;box-shadow:var(--k-sh-2)}
+.k-frame-phone:before{content:"";position:absolute;top:22px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:var(--k-r-pill);background:#111418;z-index:2}
+.k-frame-phone .k-shot{aspect-ratio:9/19;border-radius:32px}
+/* 큰 화면 기기 틀 — 키오스크 (휴대폰 틀의 넓은 판) */
+.k-frame-phone.is-kiosk{max-width:360px;border-radius:28px;padding:14px 14px 30px}
+.k-frame-phone.is-kiosk:before{top:auto;bottom:11px;width:48px;height:6px;margin-left:-24px;background:#3A3F47}
+.k-frame-phone.is-kiosk .k-shot{aspect-ratio:3/4;border-radius:16px}
+/* 그림 자리 — 실제 캡처(img)로 바꿔 넣어요 */
+.k-shot{position:relative;display:grid;place-items:center;width:100%;background:repeating-linear-gradient(135deg,#F2F4F7 0 12px,#ECEFF3 12px 24px);color:var(--k-ink3);font-size:var(--k-fs-sm);font-weight:700;text-align:center;overflow:hidden}
+.k-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.k-shot small{display:block;font-weight:500;font-size:var(--k-fs-xs);margin-top:2px}
+.k-fig-cap{margin-top:var(--k-sp-3);font-size:var(--k-fs-sm);color:var(--k-ink3);text-align:center}
+
+/* ---------- 8. 바뀌기 전 → 바뀐 뒤 ---------- */
+.k-ba{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;gap:var(--k-sp-4);margin-top:var(--k-sp-6)}
+.k-ba-card{padding:var(--k-sp-6);border-radius:var(--k-r-xl);background:var(--k-page)}
+.k-ba-card.is-after{background:linear-gradient(160deg,var(--k-blue-w) 0%,var(--k-teal-w) 100%)}
+.k-ba-lab{display:block;font-size:13px;font-weight:800;color:var(--k-ink3)}
+.k-ba-card.is-after .k-ba-lab{color:var(--k-blue)}
+.k-ba-card b{display:block;font-size:var(--k-fs-lg);margin-top:var(--k-sp-2);line-height:1.4}
+.k-ba-card p{margin-top:var(--k-sp-2);color:var(--k-ink2);font-size:15px}
+.k-ba-arrow{display:grid;place-items:center;color:var(--k-blue);font-size:var(--k-fs-xl);font-weight:800}
+
+/* ---------- 9. 규칙 카드 (숫자 + 한 줄) ---------- */
+.k-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--k-sp-4);margin-top:var(--k-sp-6)}
+.k-rule{padding:var(--k-sp-8);border-radius:var(--k-r-xl);background:var(--k-page)}
+.k-rule.is-teal{background:var(--k-teal-w)}
+.k-rule-num{display:block;font-size:var(--k-fs-3xl);line-height:1.1;font-weight:850;color:var(--k-blue);letter-spacing:-.04em}
+.k-rule.is-teal .k-rule-num{color:var(--k-teal)}
+.k-rule-num small{font-size:var(--k-fs-lg);margin-left:2px}
+.k-rule b{display:block;font-size:var(--k-fs-lg);margin-top:var(--k-sp-4)}
+.k-rule p{margin-top:var(--k-sp-2);color:var(--k-ink2);font-size:15px}
+/* 예시 흐름 (3칸) */
+.k-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--k-sp-4);margin-top:var(--k-sp-4);padding:var(--k-sp-6);border:1px solid var(--k-line);border-radius:var(--k-r-xl)}
+.k-flow-h{grid-column:1/-1;font-size:var(--k-fs-sm);font-weight:700;color:var(--k-ink3)}
+.k-flow-c{padding:var(--k-sp-4) var(--k-sp-5);border-radius:var(--k-r-lg);background:var(--k-page)}
+.k-flow-c b{display:block}
+.k-flow-c span{font-size:var(--k-fs-sm);color:var(--k-ink2)}
+
+/* 카드 3칸 (쓰임새 · 바로 시작하기 · 관련 글) */
+.k-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--k-sp-4);margin-top:var(--k-sp-6)}
+.k-card{display:block;padding:var(--k-sp-6);border-radius:var(--k-r-xl);background:#fff;border:1px solid var(--k-line);color:var(--k-ink)}
+.k-card.is-fill{background:var(--k-page);border-color:transparent}
+.k-card .k-card-k{display:block;font-size:13px;font-weight:800;color:var(--k-blue)}
+.k-card b{display:block;font-size:var(--k-fs-lg);margin-top:var(--k-sp-2)}
+.k-card p{margin-top:var(--k-sp-2);color:var(--k-ink2);font-size:15px}
+a.k-card:hover{text-decoration:none;border-color:var(--k-blue);box-shadow:var(--k-sh-1)}
+.k-card .k-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--k-blue-w);font-size:22px}
+
+/* ---------- 10. 질문 · 안 될 때 · 끝 칸 ---------- */
+.k-faq{border:1px solid var(--k-line);border-radius:var(--k-r-md);background:#fff;margin-top:var(--k-sp-3)}
+.k-faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr) 16px;gap:var(--k-sp-2);align-items:center;padding:16px 18px;font-weight:700}
+.k-faq summary::-webkit-details-marker{display:none}
+.k-faq summary:before{content:"Q";color:var(--k-blue);font-weight:900}
+.k-faq summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--k-ink3);border-bottom:2px solid var(--k-ink3);transform:rotate(45deg);justify-self:center}
+.k-faq[open] summary:after{transform:rotate(-135deg)}
+.k-faq .k-ans{padding:0 18px 18px 46px;color:var(--k-ink2);font-size:15px}
+
+.k-trouble{margin-top:var(--k-sp-6);padding:var(--k-sp-6);border-radius:var(--k-r-lg);border:1px solid var(--k-line);background:var(--k-page)}
+.k-trouble h3{font-size:var(--k-fs-lg)}
+.k-trouble dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--k-sp-2) var(--k-sp-6);margin-top:var(--k-sp-3)}
+.k-trouble dt{font-weight:700;padding-top:var(--k-sp-2);border-top:1px solid var(--k-line)}
+.k-trouble dd{color:var(--k-ink2);padding-top:var(--k-sp-2);border-top:1px solid var(--k-line)}
+
+.k-helpful{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--k-sp-4);margin-top:var(--k-sp-10);padding:var(--k-sp-5) var(--k-sp-6);border-radius:var(--k-r-lg);border:1px solid var(--k-line)}
+.k-helpful b{font-size:var(--k-fs-md)}
+.k-helpful-btns{display:grid;grid-template-columns:auto auto;gap:var(--k-sp-2)}
+.k-btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:var(--k-r-md);border:1px solid var(--k-line);background:#fff;font-weight:700;color:var(--k-ink);white-space:nowrap}
+.k-btn:hover{border-color:var(--k-blue);color:var(--k-blue);text-decoration:none}
+.k-btn.is-main{background:var(--k-blue);border-color:var(--k-blue);color:#fff}
+.k-btn.is-main:hover{background:var(--k-blue-d);color:#fff}
+
+.k-updated{margin-top:var(--k-sp-4);font-size:13px;color:var(--k-ink3)}
+
+.k-contact{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--k-sp-4);margin-top:var(--k-sp-6);padding:var(--k-sp-6);border-radius:var(--k-r-lg);background:var(--k-blue-w)}
+.k-contact b{display:block;font-size:var(--k-fs-lg)}
+.k-contact p{color:var(--k-ink2);font-size:15px}
+
+/* ---------- 11. 내부용 (사용 안내 한 파일로 두 용도) ---------- */
+.k-only-internal{display:none}
+body.internal .k-only-internal{display:block}
+body.internal .k-band.k-only-internal{display:grid}
+.k-band{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--k-sp-3);padding:10px 40px;background:var(--k-amber);color:#fff;font-weight:700;font-size:15px}
+.k-band i{font-style:normal;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.22);font-size:13px}
+.k-internal{margin-top:var(--k-sp-6);padding:var(--k-sp-6);border:2px dashed #F0C27A;border-radius:var(--k-r-lg);background:var(--k-amber-w)}
+.k-internal-lab{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:6px;background:var(--k-amber);color:#fff;font-size:13px;font-weight:800}
+.k-internal h3{font-size:var(--k-fs-lg);margin-top:var(--k-sp-3)}
+.k-internal .k-table td,.k-internal .k-table th{background:transparent}
+.k-internal .k-table th{background:rgba(178,94,0,.08)}
+.k-say{margin-top:var(--k-sp-3);padding:var(--k-sp-4) var(--k-sp-5);border-radius:var(--k-r-md);background:#fff;border-left:4px solid var(--k-amber);color:var(--k-ink2);font-size:15px}
+.k-say b{display:block;font-size:13px;color:var(--k-amber)}
+
+/* 고객용 · 내부용 스위치 */
+.k-seg{display:grid;grid-template-columns:auto auto;padding:3px;border-radius:var(--k-r-pill);background:var(--k-fill)}
+.k-seg button{height:30px;padding:0 14px;border-radius:var(--k-r-pill);font-size:13px;font-weight:700;color:var(--k-ink2)}
+.k-seg button[aria-pressed="true"]{background:#fff;color:var(--k-ink);box-shadow:var(--k-sh-1)}
+body.internal .k-seg button[aria-pressed="true"]{color:var(--k-amber)}
+
+/* ---------- 12. 출시 안내 — 표지 · 화면별 머리 ---------- */
+.k-cover{background:linear-gradient(160deg,#0B3FD1 0%,#004FEC 50%,#2F7BFF 100%);color:#fff;padding:var(--k-sp-16) 0}
+.k-cover-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--k-sp-12);align-items:center}
+.k-cover .k-h1{font-size:52px;color:#fff}
+.k-cover .k-h1 .k-hl{color:#9CC7FF}
+.k-cover .k-lead{color:#DCE8FF}
+.k-cover-tag{display:inline-flex;align-items:center;gap:var(--k-sp-2);height:36px;padding:0 14px 0 6px;border-radius:var(--k-r-pill);border:1px solid rgba(255,255,255,.35);font-size:var(--k-fs-sm);font-weight:700}
+.k-cover-tag i{font-style:normal;height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:var(--k-r-pill);background:#fff;color:var(--k-blue);font-size:12px;font-weight:800}
+.k-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--k-sp-4);margin-top:var(--k-sp-10)}
+.k-stat b{display:block;font-size:var(--k-fs-3xl);line-height:1.1;font-weight:850;color:#fff}
+.k-stat span{display:block;margin-top:var(--k-sp-2);font-size:var(--k-fs-sm);color:#DCE8FF}
+.k-cover .k-frame-phone{background:#0A0F1C}
+
+.k-nav{position:sticky;top:60px;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--k-line)}
+.k-nav ul{list-style:none;display:flex;gap:var(--k-sp-2);overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.k-nav a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:var(--k-r-pill);border:1px solid var(--k-line);font-size:var(--k-fs-sm);font-weight:700;color:var(--k-ink2);white-space:nowrap}
+.k-nav a:hover{text-decoration:none;border-color:var(--k-blue);color:var(--k-blue)}
+
+.k-where{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--k-sp-3);align-items:center;margin-bottom:var(--k-sp-4)}
+.k-where .k-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--k-blue);color:#fff;font-size:22px}
+.k-where b{display:block;font-size:15px;color:var(--k-blue)}
+.k-where span{display:block;font-size:13px;color:var(--k-ink3)}
+
+.k-closing{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--k-sp-6);margin-top:var(--k-sp-10);padding:var(--k-sp-8);border-radius:var(--k-r-xl);background:linear-gradient(135deg,#0B3FD1,#004FEC);color:#fff}
+.k-closing b{color:#fff;display:block;font-size:var(--k-fs-xl);line-height:1.4}
+.k-closing p{color:#DCE8FF;margin-top:var(--k-sp-1)}
+.k-closing .k-btn{border-color:#fff}
+
+/* ---------- 13. 공지 몸통 ---------- */
+.k-notice-head{padding-top:var(--k-sp-10)}
+.k-notice-head .k-h1{font-size:40px;margin-top:var(--k-sp-4);max-width:900px}
+.k-summary{margin-top:var(--k-sp-6);padding:var(--k-sp-6);border-radius:var(--k-r-lg);border-left:4px solid var(--k-blue);background:var(--k-page);font-size:var(--k-fs-lg);color:var(--k-ink)}
+.k-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--k-sp-12);align-items:start}
+
+/* ---------- 14. 키트 견본 화면 전용 ---------- */
+.k-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--k-sp-4);margin-top:var(--k-sp-4)}
+.k-sw{border:1px solid var(--k-line);border-radius:var(--k-r-md);overflow:hidden;background:#fff}
+.k-sw i{display:block;height:64px}
+.k-sw div{padding:10px 12px;font-size:13px;color:var(--k-ink2)}
+.k-sw b{display:block;font-size:var(--k-fs-sm)}
+.k-scale{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--k-sp-3) var(--k-sp-6);align-items:center;margin-top:var(--k-sp-4)}
+.k-scale dt{font-size:13px;color:var(--k-ink3);font-weight:700}
+.k-scale dd{color:var(--k-ink)}
+.k-bar{display:block;height:16px;border-radius:4px;background:var(--k-blue)}
+.k-part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--k-sp-10);padding:var(--k-sp-8) 0;border-top:1px solid var(--k-line)}
+.k-part-name b{display:block;font-size:var(--k-fs-lg)}
+.k-part-name code{display:block;margin-top:var(--k-sp-1);font-size:13px;color:var(--k-blue);font-family:ui-monospace,Consolas,monospace}
+.k-part-name p{margin-top:var(--k-sp-2);font-size:15px;color:var(--k-ink2)}
+.k-ask{margin-top:var(--k-sp-6);padding:var(--k-sp-6);border-radius:var(--k-r-lg);background:var(--k-ink);color:#fff}
+.k-ask b{color:#fff;font-size:var(--k-fs-lg)}
+.k-ask pre{margin-top:var(--k-sp-3);padding:var(--k-sp-4);border-radius:var(--k-r-md);background:rgba(255,255,255,.08);font-family:inherit;font-size:15px;line-height:1.7;white-space:pre-wrap;color:#E4E9F2}
+.k-ask p{margin-top:var(--k-sp-3);color:#C9D2E0;font-size:var(--k-fs-sm)}
+
+/* ---------- 15. 좁은 화면 ---------- */
+@media (max-width:900px){
+  .k-wrap{padding:0 20px}
+  .k-hero,.k-step,.k-step.is-phone,.k-two,.k-cover-in,.k-part{grid-template-columns:minmax(0,1fr);gap:var(--k-sp-6)}
+  .k-hero{padding:var(--k-sp-6)}
+  .k-step-fig{position:static}
+  .k-cards,.k-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .k-band{padding:10px 20px}
+  .k-h1,.k-cover .k-h1,.k-notice-head .k-h1{font-size:34px}
+}
+@media (max-width:600px){
+  .k-h1,.k-cover .k-h1,.k-notice-head .k-h1{font-size:28px}
+  .k-h2{font-size:var(--k-fs-xl)}
+  .k-lead{font-size:var(--k-fs-md)}
+  .k-hero{padding:var(--k-sp-5);border-radius:var(--k-r-xl)}
+  .k-facts,.k-rules,.k-flow,.k-cards,.k-swatches,.k-stats{grid-template-columns:minmax(0,1fr)}
+  .k-ba{grid-template-columns:minmax(0,1fr)}
+  .k-ba-arrow{transform:rotate(90deg);height:24px}
+  .k-trouble dl{grid-template-columns:minmax(0,1fr)}
+  .k-trouble dd{border-top:0;padding-top:0}
+  .k-helpful,.k-contact,.k-closing{grid-template-columns:minmax(0,1fr)}
+  .k-rule{padding:var(--k-sp-6)}
+  .k-scale{grid-template-columns:minmax(0,1fr);gap:var(--k-sp-1)}
+  .k-top-in{grid-template-columns:auto minmax(0,1fr)}
+  .k-top-in .k-kind{display:none}
+  .k-chip{white-space:normal;height:auto;min-height:36px;padding-top:4px;padding-bottom:4px}
+}
+
+/* ---------- 16. 인쇄 (고정 쪽 없이 깔끔하게만) ---------- */
+@media print{
+  .k-top,.k-nav,.k-seg,.k-start-btn,.k-helpful{display:none!important}
+  body{font-size:12pt}
+  .k-hero,.k-frame-browser,.k-frame-phone{box-shadow:none}
+  .k-step-fig{position:static}
+  .k-step,.k-rule,.k-ba,.k-faq,.k-box,.k-internal,figure{break-inside:avoid}
+  .k-faq .k-ans{display:block}
+  .k-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit}
+}

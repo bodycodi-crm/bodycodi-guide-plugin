@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "bodycodi-guide-tools",
+  "description": "바디코디 이용 가이드 글쓰기 도구 모음(공개). 데이터 이관 · 서류 검수 같은 내부 스킬은 들어 있지 않다.",
+  "owner": {
+    "name": "Bodycodi"
+  },
+  "plugins": [
+    {
+      "name": "bodycodi-guide",
+      "source": "./",
+      "category": "productivity",
+      "description": "이용 가이드 글 초안(guide-draft) · 직원용 매뉴얼(manual-maker) · 가이드 사이트 수정과 올리기(guide-site-edit)."
+    }
+  ]
+}

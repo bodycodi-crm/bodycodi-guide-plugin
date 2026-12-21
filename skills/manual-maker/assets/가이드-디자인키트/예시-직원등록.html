@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직원을 임직원 관리에 등록하기 | 바디코디 이용 가이드 (예시 · 사용 안내)</title>
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+/* 배치만 — 실제 캡처는 원래 비율대로(틀의 회색 자리 비율 대신) */
+.k-frame-browser .k-shot.is-img{display:block;aspect-ratio:auto;background:#fff}
+.k-shot.is-img img{display:block;height:auto;object-fit:contain}
+.k-step-wide{margin-top:var(--k-sp-6)}
+.k-fields th:nth-child(2),.k-fields td:nth-child(2){white-space:nowrap}
+</style>
+</head>
+<!-- 예시 · 사용 안내 (8칸) — 원고: 가이드사이트-AWS/content/staff-register
+     ① 제목 ② 한 줄 결론 + 대상 · 화면 기준 · 걸리는 시간 ③ 이 글의 순서 ④ 먼저 확인하세요
+     ⑤ 단계 ⑥ 등록한 뒤에 할 일(주의) ⑦ 자주 묻는 질문 + 안 될 때는 ⑧ 관련 글 · 고친 날 · 문의
+     알림 상자는 글 전체에 3개(④ 주의 · 2단계 이렇게 하면 편해요 · ⑥ 주의). v2(12-04): 폭 960 · 단계는 글 → 그림 · 표시 새 모양. -->
+<body>
+
+<div class="k-band k-only-internal" role="note"><i>내부용</i><span>고객에게 보내지 마세요 · 정책 근거와 문의 대응 문구가 들어 있어요</span></div>
+
+<header class="k-top"><div class="k-wrap k-top-in">
+  <a class="k-brand" href="00-키트-한눈에.html">바디코디</a>
+  <span class="k-kind">이용 가이드 · 시작하기</span>
+  <div class="k-seg" role="group" aria-label="보는 사람">
+    <button type="button" data-mode="customer" aria-pressed="true">고객용</button>
+    <button type="button" data-mode="internal" aria-pressed="false">내부용</button>
+  </div>
+</div></header>
+
+<main>
+<div class="k-wrap">
+  <nav class="k-crumb">이용 가이드 › 시작하기 · 인사관리</nav>
+
+  <!-- ①②③ 글 첫 화면 -->
+  <section class="k-hero">
+    <div>
+      <span class="k-pill">인사관리 · 사용 방법</span>
+      <h1 class="k-h1" style="margin-top:16px">직원을 <span class="k-hl">임직원&nbsp;관리</span>에 등록하기</h1>
+      <p class="k-lead"><b>이름 · 성별 · 휴대폰 번호 · 직급만 넣으면 등록돼요.</b> 직원을 등록하면 판매 · 수업 · 강사앱까지 이어져요.</p>
+      <div class="k-chips">
+        <span class="k-chip"><i>👤</i>대표 · 관리자</span>
+        <span class="k-chip"><i>🖥️</i>2026. 12. 3 화면 기준</span>
+        <span class="k-chip"><i>⏱️</i>3분 · 쉬움</span>
+      </div>
+    </div>
+    <div>
+      <div class="k-toc">
+        <div class="k-toc-h">이 글의 순서<span>4단계</span></div>
+        <ol>
+          <li><a href="#check"><span class="k-no is-soft">!</span><span class="k-tx">먼저 확인하세요</span><i>›</i></a></li>
+          <li><a href="#s1"><span class="k-no">1</span><span class="k-tx">임직원 등록 화면 열기</span><i>›</i></a></li>
+          <li><a href="#s2"><span class="k-no">2</span><span class="k-tx">기본 정보 넣기</span><i>›</i></a></li>
+          <li><a href="#s3"><span class="k-no">3</span><span class="k-tx">직급 · 직무 고르고 저장하기</span><i>›</i></a></li>
+          <li><a href="#s4"><span class="k-no">4</span><span class="k-tx">강사앱과 이어졌는지 보기</span><i>›</i></a></li>
+          <li><a href="#faq"><span class="k-no is-soft">Q</span><span class="k-tx">자주 묻는 질문 · 안 될 때는</span><i>›</i></a></li>
+        </ol>
+      </div>
+      <a class="k-start-btn" href="#check">따라 하기 시작<span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <!-- ④ 먼저 확인하세요 -->
+  <section class="k-sec" id="check">
+    <div class="k-sec-head"><span class="k-eyebrow">시작하기 전에</span><h2 class="k-h2">먼저 확인하세요</h2></div>
+    <div class="k-two">
+      <div class="k-box is-warn" style="margin-top:0"><span class="k-box-t">자주 틀리는 점</span>
+        <ul>
+          <li><b>휴대폰 번호는 정확하게 넣어 주세요.</b> 강사앱이나 관리자 앱과 이어진 뒤에는 번호를 바로 바꿀 수 없어요.</li>
+          <li><b>직급은 꼭 골라야 해요.</b> 원하는 직급이 없으면 <span class="ui">새로운 직급 등록</span>으로 먼저 만들어요.</li>
+          <li><span class="ui">라이트</span> 버전은 임직원을 <b>10명까지</b> 등록할 수 있어요. 더 등록하려면 업그레이드 안내가 떠요.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="k-h3">꼭 넣을 것은 네 가지예요</h3>
+        <ul class="k-list">
+          <li><b>이름 · 성별 · 휴대폰 번호 · 직급</b>이에요. 사진 · 이메일 · 생년월일 · 소개는 나중에 <span class="ui">수정</span>에서 넣어도 돼요.</li>
+          <li><b>메뉴가 안 보이면</b> 대표 관리자에게 <span class="ui">임직원 관리 접근</span> 권한을 켜 달라고 요청해요.</li>
+          <li><b>팀이나 부서</b>는 고르지 않아도 돼요. 위쪽 <span class="ui">팀</span> 탭에서 만들어요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 내부용 — 정책 근거 · 예외와 주의 · 문의 대응 문구 (원고에 있는 것만) -->
+  <section class="k-internal k-only-internal" aria-label="내부용 칸">
+    <span class="k-internal-lab">내부용 · 고객에게 보내지 마세요</span>
+    <h3>정책 근거</h3>
+    <div class="k-tw"><table class="k-table">
+      <tr><th style="width:30%">규칙</th><th>이렇게 돼요</th><th style="width:22%">근거</th></tr>
+      <tr><td>꼭 넣을 칸</td><td>이름 · 성별 · 휴대폰 번호 · 직급. 비면 저장 안 되고 칸마다 안내 창이 떠요</td><td>원고 2절 표</td></tr>
+      <tr><td>등록 인원</td><td>라이트 버전 임직원 10명까지</td><td>원고 1절 · 자주 묻는 질문</td></tr>
+      <tr><td>관리자 앱 인원</td><td>라이트 3명 · 프로 · 프로 플러스 20명</td><td>원고 4절 표</td></tr>
+      <tr><td>강사앱 연결</td><td>강사앱 가입 번호와 센터에 등록된 번호가 같아야 이어져요. 등록하면 강사 앱 사용은 권한 부여로 시작</td><td>원고 4절</td></tr>
+      <tr><td>삭제</td><td>그 직원의 스케줄과 급여정산 내역이 모두 사라져요. 퇴사 처리를 권해요</td><td>원고 5절 · 자주 묻는 질문</td></tr>
+    </table></div>
+    <h3>예외와 주의</h3>
+    <ul class="k-list">
+      <li><span class="ui">강사 앱 사용</span> · <span class="ui">관리자 앱 사용</span> 칸은 대표 관리자로 들어가야 보여요.</li>
+      <li>앱과 이어진 직원은 번호만 바꾸면 「연동되어 있는 관리자앱/강사앱이 있어 휴대폰 번호를 변경할 수 없습니다.」가 떠요.</li>
+      <li>새로 등록한 직원이 쓸 수 있는 메뉴는 직원마다 달라질 수 있어요. <span class="ui">권한관리</span>에서 켜 줘야 해요.</li>
+    </ul>
+    <h3>문의 대응 문구</h3>
+    <div class="k-say"><b>「직원이 강사앱에서 센터를 못 찾아요.」</b>직원이 강사앱에 가입한 휴대폰 번호와 임직원 관리에 등록된 번호가 같은지 먼저 확인해 주세요. 번호가 다르면 「임직원 휴대폰 번호를 변경하고 싶어요」 글을 따라 고쳐 주세요.</div>
+    <div class="k-say"><b>「잘못 등록했는데 삭제해도 되나요?」</b>삭제하면 그 직원의 스케줄과 급여정산 내역이 모두 사라져요. 정보는 수정에서 고치고, 그만둔 직원은 퇴사로 처리해 주세요.</div>
+  </section>
+
+  <!-- ⑤ 단계 -->
+  <section class="k-sec" id="steps">
+    <div class="k-sec-head"><span class="k-eyebrow">따라 하기</span><h2 class="k-h2">네 단계로 끝나요</h2></div>
+
+    <div class="k-step" id="s1">
+      <div>
+        <span class="k-step-no">1단계</span>
+        <span class="k-step-where">관리자 웹 · 대표 · 관리자</span>
+        <h3 class="k-h2">임직원 등록 화면을 열어요</h3>
+        <ol class="k-ol">
+          <li><b><span class="k-path"><span class="ui">인사관리</span><span class="k-arr">›</span><span class="ui">임직원 관리</span></span>를 눌러요.</b>직원 목록이 열려요.</li>
+          <li><b><span class="cn">1</span> 직급 목록을 확인해요.</b>왼쪽에 있어요. 원하는 직급이 없으면 아래 <span class="ui">새로운 직급 등록</span>으로 먼저 만들어요.</li>
+          <li><b><span class="cn">2</span> 오른쪽 위 <span class="ui">임직원 등록</span>을 눌러요.</b>초록색 단추예요.</li>
+        </ol>
+      </div>
+      <figure class="k-step-fig">
+        <div class="k-frame-browser">
+          <div class="k-fb-bar"><span class="k-fb-dots" aria-hidden="true"></span><span class="k-fb-title">임직원 관리</span></div>
+          <div class="k-shot is-img"><img src="예시-images/staff-register/1-1-직급목록.png" alt="임직원 관리 화면의 직급 목록과 임직원 등록 단추" width="1888" height="586"></div>
+        </div>
+        <figcaption class="k-fig-cap"><span class="cn">1</span> 직급 목록 · <span class="cn">2</span> 임직원 등록</figcaption>
+      </figure>
+    </div>
+
+    <div class="k-step" id="s2">
+      <div>
+        <span class="k-step-no">2단계</span>
+        <span class="k-step-where">관리자 웹 · 임직원 등록</span>
+        <h3 class="k-h2">기본 정보에 이름 · 성별 · 휴대폰 번호를 넣어요</h3>
+        <ol class="k-ol">
+          <li><b><span class="cn">1</span> 이름을 넣어요.</b>비워 두면 「이름을 입력해 주세요.」가 떠요.</li>
+          <li><b><span class="cn">2</span> 성별을 골라요.</b>성별은 <span class="ui">남성</span> · <span class="ui">여성</span> 중에서 골라요.</li>
+          <li><b><span class="cn">3</span> 휴대폰 번호를 넣어요.</b>세 칸에 나누어 넣어요. 강사앱과 이어지는 번호라 실제 번호를 정확히 넣어 주세요.</li>
+        </ol>
+        <p class="k-p">이메일 · 생년월일 · 사진 · 소개는 비워 둬도 저장돼요.</p>
+      </div>
+      <figure class="k-step-fig">
+        <div class="k-frame-browser">
+          <div class="k-fb-bar"><span class="k-fb-dots" aria-hidden="true"></span><span class="k-fb-title">임직원 등록 · 기본 정보</span></div>
+          <div class="k-shot is-img"><img src="예시-images/staff-register/2-1-기본정보.png" alt="임직원 등록 화면의 기본 정보 이름 성별 휴대폰 번호" width="824" height="459"></div>
+        </div>
+        <figcaption class="k-fig-cap"><span class="cn">1</span> 이름 · <span class="cn">2</span> 성별 · <span class="cn">3</span> 휴대폰 번호</figcaption>
+      </figure>
+    </div>
+
+    <div class="k-step-wide">
+      <h3 class="k-h3">칸마다 어떻게 넣나요?</h3>
+      <div class="k-tw" style="margin-top:12px"><table class="k-table k-fields">
+        <tr><th style="width:22%">칸</th><th style="width:16%">꼭 넣나요</th><th>이렇게 돼요</th></tr>
+        <tr><td><span class="ui">이름</span></td><td>예</td><td>비워 두고 저장하면 「이름을 입력해 주세요.」가 떠요.</td></tr>
+        <tr><td><span class="ui">성별</span></td><td>예</td><td>안 고르면 「성별을 선택해 주세요.」가 떠요.</td></tr>
+        <tr><td><span class="ui">휴대폰 번호</span></td><td>예</td><td>비워 두면 「휴대폰 번호를 확인해 주세요.」가 떠요. 강사앱과 이어지는 번호예요.</td></tr>
+        <tr><td><span class="ui">직급</span></td><td>예</td><td><span class="ui">직급 선택</span>에서 골라요. 안 고르면 「직급을 선택해 주세요.」가 떠요.</td></tr>
+        <tr><td><span class="ui">이메일</span></td><td>아니요</td><td>이메일 모양으로 넣어요. 틀리면 「잘못된 이메일 주소입니다.」가 떠요.</td></tr>
+        <tr><td><span class="ui">생년월일</span></td><td>아니요</td><td>년 · 월 · 일 칸에 숫자로 넣어요.</td></tr>
+        <tr><td><span class="ui">파일 찾기</span>(사진)</td><td>아니요</td><td>「정면, 상반신 사진을 등록해 주세요.」라고 안내돼요.</td></tr>
+        <tr><td><span class="ui">임직원 소개</span></td><td>아니요</td><td>직원을 소개하는 글이에요.</td></tr>
+        <tr><td><span class="ui">강사님 한마디</span></td><td>아니요</td><td>100자까지 넣어요. 회원앱의 개인레슨 이용권 상세페이지 강사소개에 보여요. 비워 두면 기본 인사말이 나와요.</td></tr>
+        <tr><td><span class="ui">입사일</span></td><td>아니요</td><td>달력에서 골라요.</td></tr>
+      </table></div>
+      <div class="k-box is-tip"><span class="k-box-t">이렇게 하면 편해요</span><span class="ui">강사님 한마디</span>를 쓰면 <span class="ui">강사님 한마디 미리보기</span>가 나와서, 회원에게 어떻게 보일지 바로 볼 수 있어요.</div>
+    </div>
+
+    <div class="k-step" id="s3">
+      <div>
+        <span class="k-step-no">3단계</span>
+        <span class="k-step-where">관리자 웹 · 임직원 등록</span>
+        <h3 class="k-h2">인사 정보에서 직급 · 직무를 고르고 저장해요</h3>
+        <ol class="k-ol">
+          <li><b><span class="cn">1</span> 직급을 골라요.</b>그 아래 <span class="ui">팀/부서</span>는 <span class="ui">미선택</span>으로 둬도 돼요.</li>
+          <li><b><span class="cn">2</span> 직무에서 맡은 일을 체크해요.</b>여러 개를 함께 체크해도 돼요.</li>
+          <li><b><span class="cn">3</span> 입사일을 넣어요.</b>비워 둬도 돼요. <span class="ui">재직구분</span>은 새로 등록할 때 <span class="ui">재직중</span>으로 두어요.</li>
+          <li><b><span class="ui">저장하기</span>를 눌러요.</b>임직원 목록으로 바로 이동해요. 목록에서 이름을 찾아 등록됐는지 확인해요.</li>
+        </ol>
+        <h3 class="k-h3" style="margin-top:24px">직무는 맡은 일에 맞게 골라요</h3>
+        <div class="k-tw" style="margin-top:12px"><table class="k-table">
+          <tr><th style="width:38%">직무</th><th>이런 직원에게 체크해요</th></tr>
+          <tr><td><span class="ui">결제와 세일즈</span></td><td>결제와 판매 일을 맡은 직원</td></tr>
+          <tr><td><span class="ui">개인레슨</span></td><td>개인레슨을 맡은 직원</td></tr>
+          <tr><td><span class="ui">그룹수업</span></td><td>그룹수업을 맡은 직원</td></tr>
+        </table></div>
+        <p class="k-p">직무는 <span class="k-path"><span class="ui">인사관리</span><span class="k-arr">›</span><span class="ui">급여설정(구)</span></span>에서 직원을 직무별로 걸러 볼 때 쓰이고, <span class="ui">급여설정</span>의 직원 정보에도 보여요. 나중에 <span class="ui">수정</span>에서 언제든 바꿀 수 있어요.</p>
+      </div>
+      <figure class="k-step-fig">
+        <div class="k-frame-browser">
+          <div class="k-fb-bar"><span class="k-fb-dots" aria-hidden="true"></span><span class="k-fb-title">임직원 등록 · 인사 정보</span></div>
+          <div class="k-shot is-img"><img src="예시-images/staff-register/2-2-인사정보.png" alt="임직원 등록 화면의 인사 정보 직급 직무 입사일" width="1096" height="466"></div>
+        </div>
+        <figcaption class="k-fig-cap"><span class="cn">1</span> 직급 · <span class="cn">2</span> 직무 · <span class="cn">3</span> 입사일</figcaption>
+      </figure>
+    </div>
+
+    <div class="k-step" id="s4">
+      <div>
+        <span class="k-step-no">4단계</span>
+        <span class="k-step-where">관리자 웹 · 대표 관리자</span>
+        <h3 class="k-h2">강사앱과 이어졌는지 확인해요</h3>
+        <ol class="k-ol">
+          <li><b>번호가 같으면 이어져요.</b>강사가 강사앱에 가입할 때 넣은 휴대폰 번호로 센터의 직원 정보와 이어져요. 번호가 다르면 이어지지 않아요.</li>
+          <li><b>목록의 <span class="ui">앱 연동</span> 칸을 봐요.</b><span class="k-badge">강사</span> 표시가 있으면 강사앱을 쓸 수 있는 상태예요.</li>
+          <li><b>권한을 끄거나 켜려면 <span class="ui">강사 앱 사용</span> 줄을 바꿔요 <span class="cn">1</span></b>직원의 <span class="ui">수정</span> 화면에서 <span class="ui">권한 부여</span> · <span class="ui">권한 해제</span>를 골라요. 등록하면 <span class="ui">권한 부여</span>로 시작해요.</li>
+        </ol>
+        <div class="k-tw" style="margin-top:16px"><table class="k-table">
+          <tr><th style="width:28%">칸</th><th style="width:22%">어디에</th><th>이렇게 돼요</th></tr>
+          <tr><td><span class="ui">강사 앱 사용</span></td><td><span class="ui">수정</span> 화면</td><td><span class="ui">강사 앱 사용 등록 임직원 확인</span>으로 누가 쓰고 있는지 봐요.</td></tr>
+          <tr><td><span class="ui">관리자 앱 사용</span></td><td><span class="ui">등록</span> · <span class="ui">수정</span> 화면</td><td>대표 관리자에게만 보여요. <span class="ui">라이트</span> 3명, <span class="ui">프로</span> · <span class="ui">프로 플러스</span> 20명까지 등록해요.</td></tr>
+        </table></div>
+        <p class="k-p">자세한 사용법은 「강사앱 사용하기」 글을 참고해 주세요.</p>
+      </div>
+      <figure class="k-step-fig">
+        <div class="k-frame-browser">
+          <div class="k-fb-bar"><span class="k-fb-dots" aria-hidden="true"></span><span class="k-fb-title">임직원 수정</span></div>
+          <div class="k-shot is-img"><img src="예시-images/staff-register/4-1-강사앱권한.png" alt="임직원 수정 화면의 강사 앱 사용 권한 부여" width="784" height="344"></div>
+        </div>
+        <figcaption class="k-fig-cap"><span class="cn">1</span> 강사 앱 사용 · 대표 관리자로 들어가면 보여요</figcaption>
+      </figure>
+    </div>
+
+    <div class="k-flow">
+      <div class="k-flow-h">한눈에 다시 보기</div>
+      <div class="k-flow-c"><b>1 직급 확인하기</b><span>인사관리 › 임직원 관리에서 봐요</span></div>
+      <div class="k-flow-c"><b>2 네 칸 넣기</b><span>이름 · 성별 · 휴대폰 번호 · 직급</span></div>
+      <div class="k-flow-c"><b>3 저장하고 확인하기</b><span>저장하기를 누르고 목록에서 찾아요</span></div>
+    </div>
+  </section>
+
+  <!-- ⑥ 등록한 뒤에 할 일 · 주의 -->
+  <section class="k-sec" id="after">
+    <div class="k-sec-head"><span class="k-eyebrow">등록한 뒤에</span><h2 class="k-h2">이것도 함께 챙겨요</h2></div>
+    <div class="k-two">
+      <ul class="k-list">
+        <li><b>권한을 나눠요.</b> 대표 관리자가 <span class="k-path"><span class="ui">센터관리</span><span class="k-arr">›</span><span class="ui">권한관리</span></span>에서 켜 줘요. 「권한 설정하기」 글을 참고해 주세요.</li>
+        <li><b>번호를 바꿔야 할 때</b>는 앱 사용 권한을 해제하는 방법이 따로 있어요. 「임직원 휴대폰 번호를 변경하고 싶어요」 글을 따라 해 주세요.</li>
+      </ul>
+      <div class="k-box is-warn" style="margin-top:0"><span class="k-box-t">꼭 확인해 주세요</span>그만둔 직원은 삭제하지 말고 <span class="ui">수정</span>에서 <span class="ui">재직구분</span>을 <span class="ui">퇴사</span>로 바꾸고 퇴사일을 넣어 주세요. 삭제하면 그 직원의 스케줄과 급여정산 내역이 모두 사라져요.</div>
+    </div>
+  </section>
+
+  <!-- ⑦ 자주 묻는 질문 + 안 될 때는 -->
+  <section class="k-sec" id="faq">
+    <div class="k-two">
+      <div>
+        <div class="k-sec-head" style="margin-bottom:8px"><h2 class="k-h2">자주 묻는 질문</h2></div>
+        <details class="k-faq"><summary>등록이 잘 됐는지 어떻게 알 수 있나요?</summary><div class="k-ans">저장하면 임직원 목록으로 바로 이동해요. 목록에서 이름을 찾거나, 위쪽 검색칸에 이름을 두 글자 이상 넣어 찾아요.</div></details>
+        <details class="k-faq"><summary>직급 목록에 원하는 직급이 없어요.</summary><div class="k-ans">임직원 관리 왼쪽 아래 <span class="ui">새로운 직급 등록</span>으로 먼저 만든 뒤 등록해요.</div></details>
+        <details class="k-faq"><summary>10명 넘게 등록하려니 업그레이드하라고 해요.</summary><div class="k-ans"><span class="ui">라이트</span> 버전은 임직원을 10명까지 등록할 수 있어요. 더 등록하려면 버전 업그레이드가 필요해요.</div></details>
+        <details class="k-faq"><summary>직원을 잘못 등록했어요. 삭제해도 되나요?</summary><div class="k-ans">삭제하면 그 직원의 스케줄과 급여정산 내역이 모두 사라져요. 이름 · 직급 같은 정보는 <span class="ui">수정</span>에서 고칠 수 있고, 일을 그만둔 직원은 <span class="ui">퇴사</span>로 처리하는 것을 권해요.</div></details>
+      </div>
+      <div class="k-trouble" style="margin-top:0">
+        <h3>안 될 때는?</h3>
+        <dl>
+          <dt>저장이 안 되고 안내 창이 떠요</dt><dd>이름 · 성별 · 휴대폰 번호 · 직급 중 빈칸이 있어요. 안내 창의 글을 보고 그 칸을 채운 뒤 다시 저장해 주세요.</dd>
+          <dt>직원이 강사앱에서 센터를 못 찾아요</dt><dd>강사앱 가입 번호와 임직원 관리에 등록된 번호가 같은지 확인해 주세요. 다르면 「임직원 휴대폰 번호를 변경하고 싶어요」 글을 따라 고쳐요.</dd>
+          <dt>직원이 판매나 메뉴를 쓰지 못해요</dt><dd>직원마다 쓸 수 있는 메뉴가 달라요. 대표 관리자가 권한관리에서 필요한 권한을 켜 주세요.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ 관련 글 · 고친 날 · 문의 -->
+  <section class="k-sec">
+    <h2 class="k-h3">함께 보면 좋은 글</h2>
+    <div class="k-cards" style="margin-top:12px">
+      <a class="k-card" href="#"><span class="k-card-k">권한</span><b>권한 설정하기</b><p>새로 등록한 직원이 쓸 메뉴를 켜요.</p></a>
+      <a class="k-card" href="#"><span class="k-card-k">인사관리</span><b>임직원 퇴사처리하기</b><p>삭제하지 않고 퇴사로 바꿔요.</p></a>
+      <a class="k-card" href="#"><span class="k-card-k">인사관리</span><b>임직원 휴대폰 번호를 변경하고 싶어요</b><p>앱과 이어진 직원의 번호를 바꿔요.</p></a>
+    </div>
+    <p class="k-updated">마지막으로 고친 날 · 2026. 12. 3</p>
+    <div class="k-contact">
+      <div><b>궁금한 점이 남았나요?</b><p>카카오톡으로 물어봐 주세요. 이 글 주소를 함께 보내 주시면 더 빨리 도와드려요.</p></div>
+      <a class="k-btn is-main" href="https://pf.kakao.com/_WaLZC/chat" target="_blank" rel="noopener">카카오톡 문의하기</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="k-foot"><div class="k-wrap">바디코디 이용 가이드 · 화면은 이해를 돕기 위한 예시이며 실제와 다를 수 있어요.</div></footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.k-seg button');
+  function set(mode){
+    document.body.classList.toggle('internal',mode==='internal');
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===mode));});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.mode);});});
+  if(location.hash==='#internal')set('internal');
+})();
+</script>
+</body>
+</html>
