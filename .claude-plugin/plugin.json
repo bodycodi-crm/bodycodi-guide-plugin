@@ -1,6 +1,5 @@
 {
   "name": "bodycodi-guide",
-  "version": "0.1.0",
   "description": "바디코디 이용 가이드 만들기 도구 — 새 기능 소식과 하는 법 글(guide-draft), 직원용 매뉴얼(manual-maker), 가이드 사이트 고치고 올리기(guide-site-edit). 운영팀용 공개 플러그인.",
   "author": {
     "name": "Bodycodi"
